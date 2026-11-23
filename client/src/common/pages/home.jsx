@@ -22,6 +22,17 @@ export default function ParkingLandingPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // ===== COLOR THEME =====
+const COLORS = {
+  primary: "#3B82F6",   
+  secondary: "#4ADE80",   
+  accent: "#FACC15",    
+  background: "#0F172A" ,
+  text: "#FFFFFF",        
+  muted: "#94A3B8" ,      
+  danger: "#EF4444" ,   
+};
+
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -110,7 +121,7 @@ export default function ParkingLandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#070A12] text-white overflow-hidden relative">
+    <div className="min-h-screen  bg-transparent text-white overflow-hidden relative">
 
       <StarryBackground />
 
@@ -131,7 +142,7 @@ export default function ParkingLandingPage() {
 
             <nav className="hidden md:flex gap-8 text-white/80 text-sm">
               <a onClick={() => navigate('/')} className="hover:text-white cursor-pointer">Home</a>
-              <a onClick={() => navigate('/function-01/request')} className="hover:text-white cursor-pointer">Request</a>
+              <a onClick={() => navigate('/pages/playerRequest')} className="hover:text-white cursor-pointer">Request</a>
               <a onClick={() => setShowProfileForm(true)} className="hover:text-white cursor-pointer font-semibold text-blue-400">Profile</a>
               <a onClick={() => navigate('/pages/tournament')} className="hover:text-white cursor-pointer">Tournaments</a>
               <a onClick={() => navigate('/pages/event')} className="hover:text-white cursor-pointer">Events</a>
@@ -341,7 +352,7 @@ export default function ParkingLandingPage() {
           </div>
         </div>
 
-        <div className="bg-[#0f172a]/50 border border-white/10 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between">
+        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <Award className="text-yellow-400 w-6 h-6" />
@@ -414,9 +425,10 @@ export default function ParkingLandingPage() {
         ))}
       </section>
 
-      {/* ===== FOOTER ===== */}
+      {/* ===== FOOTER ===== */}r
       <footer className="text-center py-10 border-t border-white/10 bg-white/5 backdrop-blur-xl">
         <p className="text-white/60">© 2026 SLIIT Football</p>
+        <p className="text-white text-lg font-bold"> M.A ABDUL AZEEZ</p>
       </footer>
       </div>
 
@@ -442,9 +454,9 @@ export default function ParkingLandingPage() {
                     onChange={(e) => setProfileFormData({ ...profileFormData, userId: e.target.value })}
                     required
                   >
-                    <option value="" disabled className="bg-[#0b1220] text-white/50">-- Select User --</option>
+                    <option value="" disabled className="bg-slate-900 text-white">-- Select User --</option>
                     {users.map((user) => (
-                      <option key={user.id} value={user.id} className="bg-[#0b1220]">
+                      <option key={user.id} value={user.id} className="bg-slate-900 text-white">
                         {user.fullName} ({user.email})
                       </option>
                     ))}
@@ -481,11 +493,11 @@ export default function ParkingLandingPage() {
                   onChange={(e) => setProfileFormData({ ...profileFormData, position: e.target.value })}
                   required
                 >
-                  <option value="" disabled className="bg-[#0b1220] text-white/50">-- Select Position --</option>
-                  <option value="Goalkeeper" className="bg-[#0b1220]">Goalkeeper</option>
-                  <option value="Defender" className="bg-[#0b1220]">Defender</option>
-                  <option value="Midfielder" className="bg-[#0b1220]">Midfielder</option>
-                  <option value="Forward" className="bg-[#0b1220]">Forward</option>
+                  <option value="" disabled className="bg-slate-900 text-white">-- Select Position --</option>
+                  <option value="Goalkeeper" className="bg-slate-900 text-white">Goalkeeper</option>
+                  <option value="Defender" className="bg-slate-900 text-white">Defender</option>
+                  <option value="Midfielder" className="bg-slate-900 text-white">Midfielder</option>
+                  <option value="Forward" className="bg-slate-900 text-white">Forward</option>
                 </select>
               </div>
 

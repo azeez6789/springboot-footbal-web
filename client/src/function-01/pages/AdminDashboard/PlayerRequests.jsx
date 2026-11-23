@@ -53,7 +53,7 @@ const StarryBackground = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -68,7 +68,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -265,7 +265,7 @@ export default function PlayerRequest() {
                           }}
                         />
                       ) : (
-                        <div className="w-14 h-14 rounded-full bg-slate-700/50 border border-white/10 flex items-center justify-center text-white/50">
+                        <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60">
                           <User size={28} />
                         </div>
                       )}
@@ -294,7 +294,7 @@ export default function PlayerRequest() {
                     {/* BIOGRAPHY BOX */}
                     <div className="mb-6">
                       <span className="text-white/40 text-xs block mb-1">Biography</span>
-                      <div className="bg-black/20 border border-white/5 rounded-xl p-3 text-xs text-white/70 min-h-[48px]">
+                      <div className="bg-white/5 border border-white/10 rounded-xl p-3 text-xs text-white/70 min-h-[48px]">
                         {player.bio || "No biography provided."}
                       </div>
                     </div>
@@ -308,7 +308,7 @@ export default function PlayerRequest() {
                     </button>
                     <button
                       onClick={() => handleApprove(player.id)}
-                      className="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 transition-colors"
+                      className="p-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-700 border border-blue-500/30 transition-colors"
                       title="Approve Player"
                     >
                       <Check size={16} />

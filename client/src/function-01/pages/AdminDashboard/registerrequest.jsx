@@ -61,7 +61,7 @@ const StarryBackground = () => {
         // Draw star particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`; // Cyan/Blue glow
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         // Draw connecting lines between nearby stars
@@ -77,7 +77,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -186,7 +186,7 @@ export default function RegisterRequest() {
 
   return (
      <AdminLayout>
-    <div className="min-h-screen bg-[#0b1220] text-white  rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-transparent text-white  rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
 
       {/* ===== CONNECTED STARS CANVAS BACKGROUND ===== */}
       <StarryBackground />

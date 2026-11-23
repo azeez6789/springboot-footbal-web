@@ -3,32 +3,12 @@ import React, { useState } from "react";
 import SideBar1 from "./sideBar1";
 import StarryBackground from "../StarryBackground";
 import { motion } from "framer-motion";
-import "../../../../public/football-stadium.jpg"; // Ensure the image is in the public folder
 
 export default function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="h-screen w-screen bg-[#050816] text-white relative overflow-hidden flex font-sans">
-
-      {/* ===== FULL-PAGE FOOTBALL STADIUM BACKGROUND ===== */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(
-              110deg,
-              rgba(5, 12, 30, 0.86),
-              rgba(4, 8, 18, 0.80),
-              rgba(0, 35, 29, 0.86)
-            ),
-            url('/football-stadium.jpg')
-          `,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
+    <div className="h-screen w-screen bg-transparent text-white relative overflow-hidden flex font-sans">
 
       {/* ===== EXISTING ANIMATED PARTICLE BACKGROUND ===== */}
       <StarryBackground />
@@ -37,7 +17,7 @@ export default function AdminLayout({ children }) {
       <motion.div
         animate={{
           scale: [1, 1.2, 1],
-          opacity: [0.15, 0.25, 0.15],
+          opacity: [0.22, 0.34, 0.22],
         }}
         transition={{
           duration: 8,
@@ -51,7 +31,7 @@ export default function AdminLayout({ children }) {
       <motion.div
         animate={{
           scale: [1, 1.25, 1],
-          opacity: [0.15, 0.3, 0.15],
+          opacity: [0.22, 0.36, 0.22],
         }}
         transition={{
           duration: 10,
@@ -71,7 +51,7 @@ export default function AdminLayout({ children }) {
       </div>
 
       {/* ===== MAIN DASHBOARD CONTENT ===== */}
-      <main className="flex-1 min-w-0 h-screen overflow-y-auto p-8 relative z-10">
+      <main className="min-h-0 min-w-0 flex-1 h-screen overflow-y-auto overscroll-contain p-8 relative z-10">
 
         {/* Your dashboard page renders here */}
         {children}

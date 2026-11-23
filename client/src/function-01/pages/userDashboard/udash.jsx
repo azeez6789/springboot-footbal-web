@@ -69,7 +69,7 @@ const StarryBackground = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -84,7 +84,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -156,7 +156,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
 
   return (
     <AdminLayout1>
-      <div className="min-h-screen bg-[#0b1220] text-white rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
+      <div className="min-h-screen bg-transparent text-white rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
         <StarryBackground />
 
         <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />

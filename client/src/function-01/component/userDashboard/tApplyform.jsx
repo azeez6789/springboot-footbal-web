@@ -104,7 +104,7 @@ if (paymentReceipt) {
 
     
 return (
-      <div className="min-h-screen bg-[#0b1220] text-white selection:bg-blue-500/30 relative overflow-hidden flex flex-col justify-between font-sans">
+      <div className="min-h-screen bg-transparent text-white selection:bg-blue-500/30 relative overflow-hidden flex flex-col justify-between font-sans">
         <StarryBackground />
 
         <div className="fixed w-[600px] h-[600px] bg-blue-500/10 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
@@ -143,13 +143,13 @@ return (
           <form onSubmit={handleSubmit} className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl space-y-6">
             
             <div className="flex flex-col items-center justify-center border-b border-white/10 pb-6">
-              <div className="relative group w-24 h-24 bg-black/40 rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
+              <div className="relative group w-24 h-24 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
                 {previewUrl ? (
                   <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
                 ) : (
                   <User className="text-white/20 w-10 h-10" />
                 )}
-                <label className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-[10px] uppercase font-bold tracking-wider text-blue-400">
+                <label className="absolute inset-0 bg-slate-900/90 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-[10px] uppercase font-bold tracking-wider text-blue-300">
                   <Upload size={16} className="mb-1" />
                   Upload
                   <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />

@@ -70,7 +70,7 @@ export default function AdminDashboard() {
         {/* HEADER */}
         <div 
           variants={itemVariants}
-          className="flex flex-wrap justify-between items-center bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 gap-4"
+          className="bg-white/5 border border-white/10 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
         >
           <div>
             <h1 className="text-3xl font-bold text-white">User Dashboard</h1>

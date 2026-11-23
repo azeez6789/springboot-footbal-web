@@ -56,7 +56,7 @@ const StarryBackground = () => {
         // Draw individual star point
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`; // Dynamic cyan/blue tint
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         // Connect nearby points with glowing lines
@@ -72,7 +72,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -161,7 +161,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#070A12] text-white relative overflow-hidden py-10 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-transparent text-white relative overflow-hidden py-10 font-sans">
 
       {/* CONNECTED STARS CANVAS BACKGROUND */}
       <StarryBackground />
@@ -241,9 +241,9 @@ export default function Register() {
             onChange={handleChange}
             className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
           >
-            <option value="fan" className="bg-[#070A12] text-white">Fan</option>
-            <option value="player" className="bg-[#070A12] text-white">Player</option>
-            <option value="admin" className="bg-[#070A12] text-white">Admin</option>
+            <option value="fan" className="bg-slate-900 text-white">Fan</option>
+            <option value="player" className="bg-slate-900 text-white">Player</option>
+            <option value="admin" className="bg-slate-900 text-white">Admin</option>
           </select>
 
           <input

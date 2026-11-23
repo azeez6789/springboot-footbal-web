@@ -57,7 +57,7 @@ const StarryBackground = () => {
         // Draw individual star point
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`; // Cyan/Blue dynamic tint
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         // Connect nearby points with glowing lines
@@ -73,7 +73,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -181,7 +181,7 @@ export default function PlayerProfileForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b1220] text-white selection:bg-blue-500/30 relative overflow-hidden flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-transparent text-white selection:bg-blue-500/30 relative overflow-hidden flex flex-col justify-between font-sans">
       
       {/* ===== CONNECTED STARS CANVAS BACKGROUND ===== */}
       <StarryBackground />
@@ -239,13 +239,13 @@ export default function PlayerProfileForm() {
           
           {/* PROFILE PICTURE UPLOAD STRIP */}
           <div className="flex flex-col items-center justify-center border-b border-white/10 pb-6">
-            <div className="relative group w-24 h-24 bg-black/40 rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
+            <div className="relative group w-24 h-24 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
               {previewUrl ? (
                 <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
               ) : (
                 <User className="text-white/20 w-10 h-10" />
               )}
-              <label className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-[10px] uppercase font-bold tracking-wider text-blue-400">
+              <label className="absolute inset-0 bg-slate-900/90 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-[10px] uppercase font-bold tracking-wider text-blue-300">
                 <Upload size={16} className="mb-1" />
                 Upload
                 <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
@@ -298,7 +298,7 @@ export default function PlayerProfileForm() {
                 required
                 value={formData.position}
                 onChange={handleChange}
-                className="w-full bg-[#111928] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
               >
                 <option value="" disabled className="text-white/30">Select position...</option>
                 <option value="Goalkeeper">Goalkeeper</option>

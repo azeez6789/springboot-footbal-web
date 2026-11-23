@@ -24,15 +24,27 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
     { label: "Organize Tournament", icon: Calendar, route: "/pages/tournament" },
     { label: "FirstAid", icon: Ticket, route: "/pages/firstaid" },
     { label: "Settings", icon: Settings, route: "/pages/udash" },
+     { label: "Dashboard", icon: LayoutDashboard, route: "gggg" },
+    { label: "Requests", icon: Users, route: "gggg" },
+    { label: "Players Profile", icon: Trophy, route: "/pages/playerst" },
+    { label: "Organize Tournament", icon: Calendar, route: "/pagesent" },
+    { label: "FirstAid", icon: Ticket, route: "/pagtaid" },
+    { label: "Settings", icon: Settings, route: "/pash" },
+     { label: "Dashboard", icon: LayoutDashboard, route: "/" },
+    { label: "Requests", icon: Users, route: "/pagesst" },
+    { label: "Players Profile", icon: Trophy, route: "/pages/plaest" },
+    { label: "Organize Tournament", icon: Calendar, route: "/pagrnament" },
+    { label: "FirstAid", icon: Ticket, route: "/pages/faid" },
+    { label: "Settings", icon: Settings, route: "/pagdash" },
   ];
 
   return (
     <motion.aside
       animate={{ width: sidebarOpen ? 288 : 80 }}
       transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-      className="h-screen bg-white/5 border-r border-white/10 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
+      className="h-screen overflow-hidden bg-gradient-to-b from-[#0f2744] via-[#0b1f38] to-[#07111f] border-r border-[#60a5fa]/25 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
     >
-      <div>
+      <div className="flex min-h-0 flex-1 flex-col">
         {/* Header & Toggle Button */}
         <div className="flex items-center justify-between mb-10 overflow-hidden">
           <div className="flex items-center gap-3">
@@ -46,9 +58,9 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                 >
                   <motion.div
                     whileHover={{ rotate: 15, scale: 1.05 }}
-                    className="p-2 rounded-xl bg-gradient-to-r from-blue-500 to-green-400 shrink-0"
+                    className="p-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 shrink-0"
                   >
-                    <Trophy className="text-black w-5 h-5" />
+                    <Trophy className="text-sky-300 w-5 h-5" />
                   </motion.div>
                   <h1 className="text-lg font-bold whitespace-nowrap text-white">
                     Admin Dashboard
@@ -62,7 +74,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
             whileTap={{ scale: 0.9 }}
             whileHover={{ scale: 1.05 }}
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="w-8 h-8 rounded-full bg-[#1e293b]/70 hover:bg-[#334155] text-slate-300 hover:text-white flex items-center justify-center transition-all ml-auto shrink-0"
+            className="w-8 h-8 rounded-full bg-[#10243a]/90 hover:bg-[#1d4ed8] text-white hover:text-white flex items-center justify-center transition-all ml-auto shrink-0"
             aria-label="Toggle Sidebar"
           >
             {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
@@ -70,7 +82,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
         </div>
 
         {/* Navigation Items */}
-        <div className="space-y-3">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-1">
           {sidebarItems.map((item, index) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.route;
@@ -78,16 +90,19 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
             return (
               <motion.div
                 key={index}
-                whileHover={{ x: 4, backgroundColor: "rgba(59, 130, 246, 0.15)" }}
+                whileHover={{
+                  x: 4,
+                  backgroundColor: "rgba(56, 189, 248, 0.16)",
+                }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate(item.route)}
                 className={`flex items-center gap-4 p-3 rounded-xl cursor-pointer transition-colors ${
                   isActive
-                    ? "bg-blue-500/20 text-white font-semibold"
+                    ? "bg-gradient-to-r from-blue-400/25 to-green-400/20 text-white font-semibold border-l-2 border-sky-400"
                     : "text-white/80"
                 }`}
               >
-                <Icon className="text-blue-400 flex-shrink-0 w-5 h-5" />
+                <Icon className="text-green-300 flex-shrink-0 w-5 h-5" />
                 <AnimatePresence mode="wait">
                   {sidebarOpen && (
                     <motion.span

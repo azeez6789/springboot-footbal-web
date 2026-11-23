@@ -53,7 +53,7 @@ const StarryBackground = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`;
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -68,7 +68,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -137,7 +137,7 @@ export default function TournamentPage() {
 
   return (
     <Animnlayout>
-      <div className="min-h-screen bg-[#070A12] text-white overflow-y-auto rounded-2xl relative font-sans">
+      <div className="min-h-screen bg-transparent text-white overflow-y-auto rounded-2xl relative font-sans">
         
         {/* ================= BACKGROUND CANVAS & ORBS ================= */}
         <StarryBackground />
