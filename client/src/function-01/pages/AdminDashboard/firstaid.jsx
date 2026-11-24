@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "../../assets/opt3.png";
-
 import Animnlayout from "../../component/AdminDashboard/AdminLayout";
+import  Animation from "../../component/StarryBackground";
 import { getAllTournaments, deleteTournament } from "../../services/tournamentService";
 
 // Interactive Particle Constellation Canvas Component
@@ -141,6 +141,7 @@ export default function TournamentPage() {
         
         {/* ================= BACKGROUND CANVAS & ORBS ================= */}
         <StarryBackground />
+        <Animation /> 
         <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
         <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
@@ -152,7 +153,7 @@ export default function TournamentPage() {
               <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
             </div>
 
-            <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+            <nav className="hidden md:flex  font-bold flex-1 justify-center gap-20 text-white/70 text-l">
               <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
               <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
               <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
@@ -160,10 +161,7 @@ export default function TournamentPage() {
               <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
             </nav>
 
-            <div className="flex gap-3 text-sm font-medium">
-              <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
-              <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
-            </div>
+            
           </div>
         </header>
 
