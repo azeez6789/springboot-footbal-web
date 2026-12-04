@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-300: #bfdbfe;
+  --color-blue-400: #93c5fd;
+  --color-blue-500: #60a5fa;
+  --color-blue-600: #3b82f6;
+  --color-blue-700: #2563eb;
+  --color-green-300: #7dd3fc;
+  --color-green-400: #38bdf8;
+  --color-green-500: #0ea5e9;
+  --color-green-600: #0284c7;
+  --color-green-700: #0369a1;
+  --color-indigo-300: #bfdbfe;
+  --color-indigo-400: #93c5fd;
+  --color-indigo-500: #60a5fa;
+  --color-indigo-600: #3b82f6;
+  --color-purple-300: #bfdbfe;
+  --color-purple-400: #93c5fd;
+  --color-purple-500: #60a5fa;
+  --color-purple-600: #3b82f6;
+  --color-emerald-300: #7dd3fc;
+  --color-emerald-400: #38bdf8;
+  --color-emerald-500: #0ea5e9;
+  --color-emerald-600: #0284c7;
+  --color-yellow-300: #fde68a;
+  --color-yellow-400: #fcd34d;
+  --color-yellow-500: #fbbf24;
+  --color-yellow-600: #d97706;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #07111f;
+   color: #e2e8f0
+}
+
+.app-stadium-backdrop {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(37, 99, 235, 0.24), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(56, 189, 248, 0.12), transparent 38%),
+    #0a1628;
+}
+
+.app-stadium-image {
+  background-image: url("/football-stadium.jpg");
+  background-position: center;
+  background-size: cover;
+  filter: brightness(0.68) contrast(1.08) saturate(0.82);
+}
+
+.app-stadium-light {
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(147, 197, 253, 0.10), transparent 45%),
+    radial-gradient(ellipse at 85% 85%, rgba(56, 189, 248, 0.07), transparent 42%);
+  background-size: 140% 140%;
+  animation: ambient-blue-glow 26s ease-in-out infinite alternate;
+  will-change: background-position, opacity;
+}
+
+.app-page-content {
+  animation: page-enter 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes ambient-blue-glow {
+  from {
+    background-position: 0% 50%;
+    opacity: 0.72;
+  }
+  to {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-stadium-light,
+  .app-page-content {
+    animation: none;
+  }
+}
+
+[class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[class*="bg-white/"]:is(
+  [class*="rounded-2xl"],
+  [class*="rounded-3xl"],
+  [class*="rounded-xl"][class*="p-4"],
+  [class*="rounded-xl"][class*="p-5"],
+  [class*="rounded-xl"][class*="p-6"]
+) {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 36, 58, 0.96),
+    rgba(12, 29, 50, 0.97) 58%,
+    rgba(8, 20, 38, 0.98)
+  ) !important;
+}
+
+#root .app-page-content :is(div, section, article, aside, form):is(
+  [class~="border"],
+  [class*="border-"]
+):is(
+  [class*="rounded-xl"],
+  [class*="rounded-2xl"],
+  [class*="rounded-3xl"]
+):is(
+  [class~="p-3"],
+  [class~="p-4"],
+  [class~="p-5"],
+  [class~="p-6"],
+  [class~="p-8"],
+  [class~="p-10"]
+) {
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+
+[class*="hover:bg-white/"]:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[class*="bg-white/"]:is(
+  [class*="rounded-2xl"],
+  [class*="rounded-3xl"],
+  [class*="rounded-xl"][class*="p-4"],
+  [class*="rounded-xl"][class*="p-5"],
+  [class*="rounded-xl"][class*="p-6"]
+)[class*="hover:bg-white/"]:hover {
+  background: linear-gradient(
+    160deg,
+    rgba(23, 48, 76, 0.97),
+    rgba(16, 40, 68, 0.98) 58%,
+    rgba(11, 30, 54, 0.99)
+  ) !important;
+}
+
+[class*="border-white/"] {
+  border-color: rgba(147, 197, 253, 0.16) !important;
+}
+
+[class*="text-white"] {
+  color: #e2e8f0 !important;
+}
+
+[class*="text-white/20"] {
+  color: #64748b !important;
+}
+
+[class*="text-white/30"] {
+  color: #7c8798 !important;
+}
+
+[class*="text-white/40"] {
+  color: #9aa4b2 !important;
+}
+
+[class*="text-white/50"] {
+  color: #aeb8c5 !important;
+}
+
+[class*="text-white/60"] {
+  color: #c1cad5 !important;
+}
+
+[class*="text-white/70"] {
+  color: #d4dbe3 !important;
+}
+
+[class*="text-white/80"] {
+  color: #e4e9ef !important;
+}
+
+[class*="text-green-"] {
+  color: #4ade80 !important;
+}
+
+[class*="text-blue-"],
+[class*="text-yellow-"],
+[class*="text-indigo-"],
+[class*="text-purple-"] {
+  color: #e2e8f0 !important;
+}
+
+[class*="text-red-"],
+[class*="text-rose-"] {
+  color: #fca5a5 !important;
+}
+
+[class*="text-emerald-"] {
+  color: #34d399 !important;
+}
+
+h1:not([class*="bg-clip-text"]),
+h2:not([class*="bg-clip-text"]) {
+  color: #f8fafc !important;
+}
+
+h3:not([class*="bg-clip-text"]),
+h4:not([class*="bg-clip-text"]),
+h5:not([class*="bg-clip-text"]),
+h6:not([class*="bg-clip-text"]) {
+  color: #4ade80 !important;
+}
+
+h1[class*="bg-clip-text"],
+h2[class*="bg-clip-text"],
+h3[class*="bg-clip-text"],
+h4[class*="bg-clip-text"],
+h5[class*="bg-clip-text"],
+h6[class*="bg-clip-text"] {
+  color: transparent !important;
+}
+
+[class*="border-emerald-"] {
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+
+[class*="bg-clip-text"] {
+  color: transparent !important;
+  background-image: linear-gradient(90deg, #f8fafc, #86efac, #4ade80) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+}
+
+[class*="placeholder-white"]::placeholder {
+  color: #f8fafc !important;
+  opacity: 1;
+}
+
+[class*="text-"],
+h1,
+h1[class],
+h2,
+h2[class],
+h3,
+h3[class],
+h4,
+h4[class],
+h5,
+h5[class],
+h6,
+h6[class] {
+  color: #f8fafc !important;
+}

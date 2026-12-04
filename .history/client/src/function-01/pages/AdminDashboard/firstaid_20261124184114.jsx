@@ -1,0 +1,228 @@
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import Logo from "../../assets/opt3.png";
+
+import Animnlayout from "../../component/AdminDashboard/AdminLayout";
+import { getAllTournaments, deleteTournament } from "../../services/tournamentService";
+
+// Interactive Particle Constellation Canvas Component
+const StarryBackground = () => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    let animationFrameId;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    const particleCount = Math.floor((width * height) / 10000);
+    const particles = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        radius: Math.random() * 1.5 + 0.5,
+        alpha: Math.random() * 0.5 + 0.3,
+      });
+    }
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const maxDist = 110;
+
+          if (dist < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            const lineAlpha = (1 - dist / maxDist) * 0.25;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-0"
+    />
+  );
+};
+
+export default function TournamentPage() {
+  const navigate = useNavigate();
+  const [selected, setSelected] = useState(null);
+  const [tournaments, setTournaments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    fetchTournaments();
+  }, []);
+
+  const fetchTournaments = async () => {
+    try {
+      setLoading(true);
+      const response = await getAllTournaments();
+      const data = response.data || response;
+      setTournaments(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.log("Error fetching tournaments:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteTournament(id);
+      fetchTournaments();
+    } catch (error) {
+      console.log("Error deleting tournament:", error);
+    }
+  };
+
+  // Filter tournaments matching the search query based on tournament name or organizer full name
+  const filteredTournaments = tournaments.filter((item) => {
+    const name = item.tournamentName || item.name || "";
+    const fullName = item.fullName || "";
+    const query = searchQuery.toLowerCase();
+    return name.toLowerCase().includes(query) || fullName.toLowerCase().includes(query);
+  });
+
+  return (
+    <Animnlayout>
+      <div className="min-h-screen bg-transparent text-white overflow-y-auto rounded-2xl relative font-sans">
+        
+        {/* ================= BACKGROUND CANVAS & ORBS ================= */}
+        <StarryBackground />
+        <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
+        <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
+
+        {/* ================= HEADER ================= */}
+        <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+            <div className="flex items-center gap-3">
+              <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+              <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+            </div>
+
+            <nav className="hidden md:flex flex-1 justify-center gap-6 text-white/70 text-xl font-bold">
+              <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+              <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+              <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+              <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+              <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+            </nav>  
+          </div>
+        </header>
+
+        {/* ================= PAGE TITLE & SEARCH BAR ================= */}
+        <section className="max-w-7xl mx-auto px-6 pt-10 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">First Aid Management Section</h2>
+              <p className="text-sm text-white/60 mt-1">Manage and view first aid requests and responses.</p>
+            </div>
+          </div>
+
+          {/* Search Box matching the player profile style */}
+          <div className="relative mb-8">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-white/40">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              placeholder="Search by tournament name or organizer..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-blue-500/50 backdrop-blur-xl transition-all"
+            />
+          </div>
+        </section>
+
+        {/* ================= TOURNAMENT CARDS GRID ================= */}
+        <section className="max-w-7xl mx-auto px-6 pb-20 relative z-10">
+          {loading ? (
+              <span className="text-xs tracking-widest uppercase">Loading tournaments...</span>
+            </div>
+          ) : filteredTournaments.length === 0 ? (
+            <div className="p-12 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl text-white/40 italic">
+              No tournaments found.
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredTournaments.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col justify-between hover:border-white/20 transition-all"
+                > 
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* ================= DETAILS MODAL / SECTION ================= */}
+        {selected && (
+          <section className="max-w-3xl mx-auto px-6 py-10 relative z-10">
+          
+          </section>
+        )}
+
+        {/* ================= FOOTER ================= */}
+        <footer className="text-center py-8 border-t border-white/10 text-white/50 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
+          © 2026 SLIIT Football Tournament System. All Rights Reserved.
+        </footer>
+
+      </div>
+    </Animnlayout>
+  );
+}

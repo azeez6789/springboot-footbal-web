@@ -1,0 +1,55 @@
+import { useState, useEffect } from "react";
+import { getAllFirstAidApplications } from "../../common/services/userService";
+
+export default function MedicalDashboard() {
+
+  const [applications, setApplications] = useState([]);
+
+  useEffect(() => {
+    fetchApplications();
+  }, []);
+
+  const fetchApplications = async () => {
+    try {
+      const data = await getAllFirstAidApplications();
+      setApplications(data);
+    } catch (error) {
+      console.error("Error fetching applications:", error);
+    }
+  };
+
+  return (
+    <div className="p-6">
+
+      <h1 className="text-2xl font-bold">
+        Medical Applications
+      </h1>
+
+      {applications.map((item) => (
+        <div
+          key={item.id}
+          className="bg-white/10 border border-white/20 rounded-xl p-5 mt-4"
+        >
+
+          <h2>{item.fullName}</h2>
+
+          <p>University ID: {item.universityId}</p>
+
+          <p>Email: {item.universityEmail}</p>
+
+          <p>Faculty: {item.facultyId}</p>
+
+          <p>Injury Part: {item.injuryPart}</p>
+
+          <p>Player Position: {item.playerPosition}</p>
+
+          <p>Age: {item.age}</p>
+
+          <p>Description: {item.bio}</p>
+
+        </div>
+      ))}
+
+    </div>
+  );
+}

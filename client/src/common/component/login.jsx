@@ -160,7 +160,7 @@ export default function Login() {
       <div className="absolute w-[400px] h-[400px] bg-green-400/20 blur-[140px] rounded-full bottom-[-120px] right-[-120px] pointer-events-none z-0" />
 
       {/* LOGIN CARD */}
-      <div className="w-full max-w-md p-8 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl z-10 mx-4">
+      <div className="w-full max-w-md p-8 rounded-2xl border bg-green-500/10 border-green-500/30  backdrop-blur-xl shadow-2xl z-10 mx-4">
 
         {/* LOGO */}
         <div className="flex justify-center mb-6">
@@ -188,7 +188,7 @@ export default function Login() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
-              className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-white/30 border border-white/10 focus:outline-none focus:border-blue-400 focus:bg-white/10 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-lg border bg-green-500/10 border-green-500/30 text-white placeholder-white/30  focus:outline-none focus:border-blue-400 focus:bg-white/10 transition-all text-sm"
               required
             />
           </div>
@@ -202,7 +202,7 @@ export default function Login() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
-              className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-white/30 border border-white/10 focus:outline-none focus:border-green-400 focus:bg-white/10 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-lg border bg-green-500/10 border-green-500/30 text-white placeholder-white/30  focus:outline-none focus:border-green-400 focus:bg-white/10 transition-all text-sm"
               required
             />
           </div>

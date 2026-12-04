@@ -1,209 +1,494 @@
-// this is regarding the react iconsc import section for the page 
-import React from "react";
-import AdminLayout from "../../component/userDashboard/AdminLayout1";
-// this regarding the animation content for the page
-import { motion } from "framer-motion";
-// icons for page
-import {
-  Users,
-  Trophy,
-  DollarSign,
-  Search,
-  Bell,
-  UserCircle,
-  TrendingUp,
-  Shield,
-  Activity,
-  CheckCircle,
-  Clock,
-  Award,
-  ChevronRight,
-  Star,
-  Calendar,
-  Ticket
-} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { User,Mail ,FileUp ,   Shield,	GraduationCap , Building2 , 	HeartPulse  , Trophy ,  Calendar, Hash,Shirt ,  FileText, Upload, ArrowLeft } from "lucide-react";
 
-// animation for the card section like appear in vibrate mode 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } }
-};
-// animation for the card section like appear in vibrate mode
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 260, damping: 20 } }
-};
+import Logo from "../../assets/opt3.png";
+import Animnlayout from "../../component/userDashboard/AdminLayout1";
+import { createFirstAidApplication } from "../../../common/services/userService";
+// Interactive Particle Constellation Canvas Component
 
-export default function AdminDashboard() {
-  const stats = [
-    { title: "Total Players", value: "2,540", icon: Users, growth: "+12%" },
-    { title: "Active Teams", value: "126", icon: Shield, growth: "+8%" },
-    { title: "Tournaments", value: "48", icon: Trophy, growth: "+15%" },
-    { title: "Revenue", value: "$45,800", icon: DollarSign, growth: "+21%" }
-  ];
 
-  const players = [
-    { name: "A. Perera", position: "Forward", team: "SLIIT Warriors", status: "Active" },
-    { name: "M. Fernando", position: "Midfielder", team: "Blue Lions", status: "Active" },
-    { name: "K. Silva", position: "Defender", team: "Royal FC", status: "Pending" },
-    { name: "R. Mendis", position: "Goal Keeper", team: "Campus Stars", status: "Active" }
-  ];
+export default function TournamentPage() {
+   const navigate = useNavigate();
+   const medicalReportInputRef = useRef(null);
 
-  const tournaments = [
-    { name: "SLIIT Football Cup 2026", date: "August 12, 2026", teams: "32 Teams", status: "Running" },
-    { name: "Inter University Championship", date: "September 05, 2026", teams: "24 Teams", status: "Upcoming" },
-    { name: "Freshers League", date: "October 20, 2026", teams: "16 Teams", status: "Planning" }
-  ];
-
-  const activities = [
-    "New player registration approved",
-    "Tournament schedule updated",
-    "New team created",
-    "Ticket payment received",
-    "Match result published"
-  ];
-
-  const azaints = [
-    "azeez",
-    "azeez",
-    "azeez",
-    "azeez",
-    "azeez",
-  ]
+  const [formData, setFormData] = useState({
+     bio: "",
+     medicalReport: null,
+    userId: "",
+    fullName: "",
+    universityEmail: "",
+    universityId: "",
+    facultyId: "",
+    injuryPart: "",
+    playerPosition: "",
+    position: "",
+    age: "",
+    jerseyNumber: "",
+    
+    });
 
   
-        // here motion.div is used to create a container that will animate its child elements when they appear on the screen. The variants prop is used to define the animation states for the container and its children. The className prop is used to apply Tailwind CSS classes for styling the container.
+  const [message, setMessage] = useState({ type: "", text: "" });
+   const [loading, setLoading] = useState(false);
+
+
+  
+
+
+
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setLoading(true);
+  setMessage({ type: "", text: "" });
+
+  try {
+    if (
+      formData.medicalReport &&
+      formData.medicalReport.size > 5 * 1024 * 1024
+    ) {
+      setMessage({
+        type: "error",
+        text: "Medical report must not exceed 5 MB.",
+      });
+      return;
+    }
+
+    // Create FormData object
+    const dataToSend = new FormData();
+
+    // Append normal form fields
+    dataToSend.append("userId", formData.userId);
+    dataToSend.append("fullName", formData.fullName);
+    dataToSend.append("universityEmail", formData.universityEmail);
+    dataToSend.append("universityId", formData.universityId);
+    dataToSend.append("facultyId", formData.facultyId);
+    dataToSend.append("injuryPart", formData.injuryPart);
+    dataToSend.append("playerPosition", formData.playerPosition);
+    dataToSend.append("position", formData.position);
+    dataToSend.append("age", formData.age);
+    dataToSend.append("jerseyNumber", formData.jerseyNumber);
+    dataToSend.append("bio", formData.bio);
+
+    // Append medical report if selected
+    if (formData.medicalReport) {
+      dataToSend.append("medicalReport", formData.medicalReport);
+    }
+
+    // API request goes here
+    // We will connect your backend service here.
+
+    const result = await createFirstAidApplication(dataToSend);
+    console.log("API Response:", result);
+
+
+    setMessage({
+      type: "success",
+      text: "Medical request submitted successfully!",
+    });
+
+    setFormData({
+      bio: "",
+      medicalReport: null,
+      userId: "",
+      fullName: "",
+      universityEmail: "",
+      universityId: "",
+      facultyId: "",
+      injuryPart: "",
+      playerPosition: "",
+      position: "",
+      age: "",
+      jerseyNumber: "",
+    });
+
+    if (medicalReportInputRef.current) {
+      medicalReportInputRef.current.value = "";
+    }
+
+  } catch (error) {
+  console.error("Submission error:", error);
+  console.error("Backend response:", error.response?.data);
+  console.error("Status:", error.response?.status);
+
+  setMessage({
+    type: "error",
+    text:
+      error.response?.data?.message ||
+      error.response?.data?.error ||
+      error.message
+  });
+
+
+  } finally {
+    setLoading(false);
+  }
+};
+
+ const handleChange = (e) => {
+  const { name, value, type, files } = e.target;
+
+  setFormData((prev) => ({
+    ...prev,
+    [name]: type === "file" ? files[0] : value,
+  }));
+};
+
+  // Filter tournaments matching the search query based on tournament name or organizer full name
+ 
 
   return (
-    <AdminLayout>
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="max-w-full space-y-8"
-      >
+    <Animnlayout>
+      <div className="min-h-screen bg-transparent text-white overflow-y-auto overflow-x-hidden rounded-2xl relative font-sans">
+              <div className=" border border-green-500  backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full max-w-full relative overflow-hidden">
 
-       {/* this div for big card section inside this card sectio are auto get background page color for child we want to give specific color  */} 
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 ">
-            <div className="space-y-10"> {/* this is for space beetween child cards inside the big card*/}
-            {/* this is for inout card for inside the big card */}
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 ">
-            <h2 className="text-2xl font-bold text-white pt-2 pb-2">Recent Activities</h2> {/* pt mean padding top*/}
-            
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-2  ">
-             <h2 className="text-s  text-white pt-2 pb-2">Recent Activities</h2> 
-            </div>
-            
-            </div>
-            
-             <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 ">
+        {/* ================= BACKGROUND CANVAS & ORBS ================= */}
+        
+        <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
+        <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
-            </div>
+        {/* ================= HEADER ================= */}
+  <header className="sticky top-0 z-50    ">
+                       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                         <div className="flex items-center gap-3">
+                           <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                           <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                         </div>
+             
+                         <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                           <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                           <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                           <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                           <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                           <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                         </nav>
+             
+                         <div className="flex gap-3 text-sm font-medium">
+                           <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                           <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                         </div>
+                       </div>
+                     </header>
 
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 ">
-               <div className="bg-white/5 border border-white/10  font-bold  backdrop-blur-xl rounded-2xl p-6 "> Recent Activities  34</div>
+        
+<div className="grid grid-cols-2 lg:grid-cols-4 w-full max-w-7xl mx-auto gap-5 mt-20 mb-5">
+  <div className="h-[150px] border rounded-2xl border-green-500 overflow-hidden"> 
+      <img src="/aert.png" alt="First Aid" className="w-full h-full object-cover rounded-2xl" />
+  </div>
 
+  <div className="h-[150px] bg-white/5 border rounded-2xl border-green-500 overflow-hidden"> 
+      <img src="/az1.png" alt="First Aid" className="w-full h-full object-cover rounded-2xl" />
+  </div>
+
+    <div className="h-[150px] bg-white/5 border rounded-2xl border-green-500 overflow-hidden"> 
+      <img src="/ser.png" alt="First Aid" className="w-full h-full object-cover rounded-2xl" />
+  </div>
+   <div className="h-[150px] bg-white/5 border rounded-2xl border-green-500 overflow-hidden"> 
+      <img src="/aze.png" alt="First Aid" className="w-full h-full object-cover rounded-2xl" />
+  </div>
+
+  </div>
+
+        {/* ================= PAGE TITLE & SEARCH BAR ================= */}
+        <div className="max-w-7xl mx-auto px-6 pt-10 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">First Aid Management </h2>
+              <p className="text-sm text-white/60 mt-1">Apply for first aid assistance at any time.</p>
             </div>
+          </div>
+
         </div>
-        </div>
-        {/* div className = bg color inside the card , put border  , and color , give blue effect bg , card coner , padding for arounf th card */}
-        <div className = "bg-white/5 border  border border-white/10  backdrop-blur-xl rounded-2xl  p-6">AZEEZ</div>
+
+
+        <section>
+
+        <div className="max-w-3xl mx-auto w-full px-6 py-12 relative z-10 flex-grow">
+
+        <form onSubmit={handleSubmit} className="border bg-green-500/10 border-green-500  rounded-3xl p-8 backdrop-blur-xl shadow-2xl space-y-6">
+
+        {message.text && (
+          <div
+            role="alert"
+            className={`rounded-xl border px-4 py-3 text-sm font-semibold ${
+              message.type === "success"
+                ? "border-green-400/40 bg-green-500/15 text-green-200"
+                : "border-red-400/40 bg-red-500/15 text-red-200"
+            }`}
+          >
+            {message.text}
+          </div>
+        )}
+
+
+<div className="space-y-2 w-full md:col-span-2">
+  <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+    <FileUp size={14} className="text-blue-400" />
+    Upload Medical Report (Optional)
+  </label>
+
+  <input
+    type="file"
+    ref={medicalReportInputRef}
+    name="medicalReport"
+    accept=".pdf,.jpg,.jpeg,.png"
+    onChange={(e) =>
+      setFormData({
+        ...formData,
+        medicalReport: e.target.files[0]
+      })
+    }
+    className="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white file:bg-blue-500 file:text-white file:border-0 file:rounded-lg file:px-4 file:py-2 file:mr-4 file:cursor-pointer hover:border-blue-500 transition-all"
+  />
+
+  <p className="text-xs text-white/40">
+    Supported formats: PDF, JPG, PNG. Please upload your medical certificate or report.
+  </p>
+</div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Hash size={14} className="text-blue-400" /> User ID *
+              </label>
+              <input
+              type = "text"
+              name = "userId"
+              required
+              placeholder = "Enter the your ID"
+              value= {formData.userId}
+              onChange={handleChange}
+              className = "w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              />
+              </div>
+
+
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <User size={14} className="text-blue-400" /> Full Name *
+              </label>
+              <input
+                type="text"
+                name="fullName"
+                required
+                placeholder="Enterthe full name"
+                value = {formData.fullName}
+                onChange={handleChange}
+                className="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                />
+              </div>   
+
+
+           
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Mail size={14} className="text-blue-400" /> University Email *
+              </label>
+              <input
+              type = "email"
+              name = "universityEmail"
+              required
+              placeholder = "Enter your university email"
+              value= {formData.universityEmail}
+              onChange={handleChange}
+              className = "w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              />
+              </div>
+
+
+                <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <	GraduationCap size={14} className="text-blue-400" /> University ID *
+              </label>
+              <input
+              type = "number"
+              name = "universityId"
+              required
+              placeholder = "Enter your university ID"
+              value= {formData.universityId}
+              onChange={handleChange}
+              className = "w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              />
+              </div>
+
+
+
+
+              <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Building2 size={14} className="text-blue-400" /> Faculty *
+              </label>
+              <select
+              name = "facultyId"
+              required
+              placeholder = "Enter the current faculty"
+              value= {formData.facultyId}
+              onChange={handleChange}
+              className = "w-full bg-slate-800  border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              >
+
+              <option value="" disabled className="text-blue/30">Select Faculty...</option>
+                <option value="Faculty of Computing">Faculty of Computing</option>
+                <option value="Faculty of Engineering">Faculty of Engineering</option> 
+                <option value="Faculty of Business">Faculty of Business</option>
+                <option value="Faculty of Humanities and Sciences">Faculty of Humanities and Sciences</option>
+                <option value="Faculty of Graduate Studies">Faculty of Graduate Studies</option>
+              </select>
+              </div>
+
+
+             
+
+
+              <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <HeartPulse size={14} className="text-blue-400" /> Injury part *
+              </label>
+              <select
+              name = "injuryPart"
+              required
+              placeholder = "Enter the injury part"
+              value= {formData.injuryPart}
+              onChange={handleChange}
+              className = "w-full bg-slate-800  border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              >
+                <option value="" disabled className="text-blue/30">Select Injury Part...</option>
+                <option value="Head">Head</option>
+                <option value="Neck">Neck</option>
+                <option value="Shoulder">Shoulder</option>
+                <option value="Arm">Arm</option>
+                <option value="Elbow">Elbow</option>
+                <option value="Wrist">Wrist</option>
+                <option value="Hand">Hand</option>
+                <option value="Back">Back</option>
+                <option value="Hip">Hip</option>
+                <option value="Thigh">Thigh</option>
+                <option value="Knee">Knee</option>
+                <option value="Ankle">Ankle</option>
+                <option value="Foot">Foot</option>
+                <option value="Other">Other</option>
+              </select>  
+              </div>
+
+
+              <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Shield size={14} className="text-blue-400" /> Player Position *
+              </label>
+              <select
+              name = "playerPosition"
+              required
+              placeholder = "Enter the player's position"
+              value= {formData.playerPosition}
+              onChange={handleChange}
+              className = "w-full  bg-slate-800  border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              >
+                <option value="" disabled className="text-blue/30">Select Player Position...</option>
+                <option value="Goalkeeper">Goalkeeper</option>
+                <option value="Defender">Defender</option>
+                <option value="Midfielder">Midfielder</option>
+                <option value="Forward">Forward</option>
+              </select>
+            </div>
+
+
+
+
+              <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Trophy size={14} className="text-blue-400" /> Field Position *
+              </label>
+              <select
+                name="position"
+                required
+                value={formData.position}
+                onChange={handleChange}
+                className="w-full  bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+              >
+                <option value="" disabled className="text-blue/30">Select Field Position...</option>
+                <option value="Goalkeeper">Captan</option>
+                <option value="Defender">Vice Captan</option>
+                <option value="Midfielder">player</option>
+                <option value="Forward">Former Captan</option>
+              </select>
+            </div>
+
+
+
+             <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                <Calendar size={14} className="text-blue-400" /> Player Age *
+              </label>
+              <input
+                type="number"
+                name="age"
+                required
+                min="15"
+                max="50"
+                placeholder="Age"
+                value={formData.age}
+                onChange={handleChange}
+                className="w-full bg-slate-80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+              />
+            </div>
+              
+
+
+              <div className="space-y-2">
+                          <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+                            <Shirt size={14} className="text-blue-400" /> Jersey Number (Optional)
+                          </label>
+                          <input
+                            type="text"
+                            name="jerseyNumber"
+                            placeholder="e.g., 10 or 07"
+                            value={formData.jerseyNumber}
+                            onChange={handleChange}
+                            className="w-full bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+                          />
+                        </div>
+
+            <div className="space-y-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
+              <FileText size={14} className="text-blue-400" /> Describe about injury or playing career (Optional)
+            </label>
+            <textarea
+              name="bio"
+              rows="4"
+              placeholder="Write a brief overview of your playing career, strong foot, or milestones..."
+              value={formData.bio}
+              onChange={handleChange}
+              className="w-full md:col-span-2 min-h-[180px] bg-slate-800 border border-white/10 rounded-xl px-10 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none leading-relaxed"
+            />
+          </div> 
+
+          
+ <div className="space-y-2 flex items-center justify-center col-span-full">
+ <button
+  type="submit"
+  disabled={loading}
+  className="mt-4 mx-auto block py-3.5 px-8 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold uppercase tracking-widest text-xs rounded-xl shadow-lg hover:opacity-90 disabled:opacity-50 transition-all duration-300 transform active:scale-[0.99]"
+>
+  {loading ? "Saving to Database..." : "Register Profile Data"}
+</button>  
+</div>        
+         </div>    
+          </form>
+          </div>
+        </section>
+
+      
       
 
-        <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <motion.div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Activity className="text-blue-400" />
-              <h2 className="text-2xl font-bold text-white">Recent Activities</h2>
-            </div>
-            <div className="space-y-3">
-              {activities.map((item, index) => (
-                <div key={index} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
-                    <p className="text-white/80 text-sm">{item}</p>
-                  </div>
-                  <span className="text-xs text-white/50">Today</span>
-                </div>
-              ))}
-            </div>
-           </motion.div>
-
-
-          <motion.div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <motion.div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-6">
-              <Activity className="text-orange-400" />
-              <h2 className="text-2xl font-bold text-white">Recent Activities</h2>
-            </div>
-            <div className="space-y-3">
-              {azaints.map((item, index) => (
-                <div key={index} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl p-4">
-                  <div className="flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
-                    <p className="text-white/80 text-sm">{item}</p>
-                  </div>
-                  <span className="text-xs text-white/50">Today</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-       </motion.div>
-       {/* with motion div have some animation parts like  appear in vibrate mode */}
-
-          <motion.div>
-            <div className = "bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
-           </div>
-           </motion.div>
-
-          <motion.div
-             className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
-            <h2 className="text-2xl font-bold text-white mb-6">Quick Actions</h2>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: "Add Player", icon: Users, color: "border-blue-400/20 text-blue-400 bg-blue-500/20" },
-                { label: "Create Tournament", icon: Trophy, color: "border-green-400/20 text-green-400 bg-green-500/20" },
-                { label: "Schedule Match", icon: Calendar, color: "border-yellow-400/20 text-yellow-400 bg-yellow-500/20" },
-                { label: "Manage Tickets", icon: Ticket, color: "border-purple-400/20 text-purple-400 bg-purple-500/20" }
-              ].map((action, index) => {
-                const ActionIcon = action.icon;
-                return (
-                  <button key={index} className={`border rounded-xl p-5 text-center transition-all ${action.color}`}>
-                    <ActionIcon className="mx-auto mb-3" size={24} />
-                    <p className="text-sm font-medium text-white">{action.label}</p>
-                  </button>
-                );
-              })}
-            </div>
-        </motion.div>
-        </motion.div>
-
-        {/* TOP PERFORMERS */}
-        <div variants={itemVariants} className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <Award className="text-yellow-400" />
-            <h2 className="text-2xl font-bold text-white">Top Performers</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              { title: "Top Scorer", name: "A. Perera", stat: "12 Goals", color: "text-yellow-300" },
-              { title: "Best Assist", name: "K. Silva", stat: "10 Assists", color: "text-green-300" },
-              { title: "MVP Player", name: "M. Fernando", stat: "Season MVP", color: "text-blue-300" }
-            ].map((performer, index) => (
-              <div key={index} className="bg-white/5 rounded-xl p-5 border border-white/10 text-white">
-                <h3 className="font-bold text-sm text-white/80">{performer.title}</h3>
-                <p className="text-lg font-semibold mt-2">{performer.name}</p>
-                <span className={`text-sm font-medium ${performer.color}`}>{performer.stat}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* FOOTER */}
-        <footer className="text-center text-white/50 py-8 border-t border-white/10">
-          <p>© 2026 SLIIT Football Admin Dashboard</p>
-        </footer>
-      </motion.div>
-    </AdminLayout>
+        {/* ================= FOOTER ================= */}
+       <div className=" w-full overflow-x-hidden">
+  <footer className="text-center py-8 border-t border-green-500 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
+    © 2026 SLIIT Football Tournament System. All Rights Reserved.
+  </footer>
+</div>
+</div>
+      </div>
+    </Animnlayout>
   );
 }

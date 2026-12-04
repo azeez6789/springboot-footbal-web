@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import AdminLayout1 from "../../component/userDashboard/AdminLayout1";
 import { motion } from "framer-motion";
+import Logo from "../../assets/opt3.png";
+
 import { getAllTournaments, deleteTournament } from "../../services/tournamentService";
 import {
   Users,
@@ -22,93 +24,7 @@ import {
   Ticket
 } from "lucide-react";
 
-const StarryBackground = () => {
-  const canvasRef = useRef(null);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    const particleCount = Math.floor((width * height) / 10000);
-    const particles = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        radius: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.3,
-      });
-    }
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 110;
-
-          if (dist < maxDist) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
-};
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -157,29 +73,32 @@ const [selectedTournament, setSelectedTournament] = useState(null);
   return (
     <AdminLayout1>
       <div className="min-h-screen bg-transparent text-white rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
-        <StarryBackground />
+      <div className=" border border-green-500  backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full max-w-full relative overflow-hidden">
 
         <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
         <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
-        <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
-            <div className="flex items-center gap-3">
-              <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
-                <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
-                <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
-                <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
-                <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
-                <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
-              </nav>
-
-              <div className="flex gap-3 text-sm font-medium">
-                <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/25 transition-all rounded-xl">Login</button>
-                <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
-              </div>
-            </div>
-          </div>
-        </header>
+        <header className="sticky top-0 z-50     ">
+                         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                           <div className="flex items-center gap-3">
+                             <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                             <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                           </div>
+               
+                           <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                             <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                             <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                             <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                             <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                             <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                           </nav>
+               
+                           <div className="flex gap-3 text-sm font-medium">
+                             <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                             <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                           </div>
+                         </div>
+                       </header>
 
         <section className="max-w-7xl mx-auto px-6 pt-10 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
@@ -189,7 +108,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
             </div>
 
             <div className="flex items-center gap-4 w-full md:w-auto">
-              <div className="bg-white/5 px-3 py-2 rounded-xl border border-white/10 text-xs text-blue-400 font-mono">
+              <div className="bg-green-500/10 border border-green-500 px-3 py-2 rounded-xl border  text-xs text-blue-400 font-mono">
                 Total Tournaments: {tournaments.length}
               </div>  
 
@@ -208,7 +127,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
               placeholder="Search by tournament name or organizer..."
               value={searchQuery} 
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-blue-500/50 backdrop-blur-xl transition-all"
+              className="w-full bg-green-500/10 border border-green-500  rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-blue-500/50 backdrop-blur-xl transition-all"
             />
           </div>
         </section>
@@ -220,7 +139,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
               <span className="text-xs tracking-widest uppercase">Loading tournaments...</span>
             </div>
           ) : filteredTournaments.length === 0 ? (
-            <div className="p-12 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl text-white/40 italic">
+            <div className="p-12  bg-green-500/10 border border-green-500 rounded-2xl text-center backdrop-blur-xl text-white/40 italic">
               No tournaments found.
             </div>
           ) : (
@@ -228,7 +147,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
               {filteredTournaments.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col justify-between hover:border-white/20 transition-all"
+                  className="bg-green-500/10 border border-green-500 rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col justify-between hover:border-white/20 transition-all"
                 >
                   <div>
                     <div className="flex items-center gap-4 mb-5">
@@ -340,6 +259,7 @@ const [selectedTournament, setSelectedTournament] = useState(null);
         <footer className="text-center py-8 border-t border-white/10 text-white/50 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
           © 2026 SLIIT Football Tournament System. All Rights Reserved.
         </footer>
+          </div>
       </div>
     </AdminLayout1>
   );

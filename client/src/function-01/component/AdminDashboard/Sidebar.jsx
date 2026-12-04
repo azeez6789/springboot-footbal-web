@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,33 +19,22 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
   const location = useLocation();
 
   const sidebarItems = [
-    { label: "Dashboard", icon: LayoutDashboard, route: "/" },
+    { label: "Dashboard", icon: LayoutDashboard, route: "/pages/admindash" },
     { label: "Requests", icon: Users, route: "/pages/Regrequest" },
     { label: "Players Profile", icon: Trophy, route: "/pages/playerRequest" },
     { label: "Organize Tournament", icon: Calendar, route: "/pages/tournament" },
     { label: "FirstAid", icon: Ticket, route: "/pages/firstaid" },
-    { label: "Settings", icon: Settings, route: "/pages/udash" },
-     { label: "Dashboard", icon: LayoutDashboard, route: "gggg" },
-    { label: "Requests", icon: Users, route: "gggg" },
-    { label: "Players Profile", icon: Trophy, route: "/pages/playerst" },
-    { label: "Organize Tournament", icon: Calendar, route: "/pagesent" },
-    { label: "FirstAid", icon: Ticket, route: "/pagtaid" },
-    { label: "Settings", icon: Settings, route: "/pash" },
-     { label: "Dashboard", icon: LayoutDashboard, route: "/" },
-    { label: "Requests", icon: Users, route: "/pagesst" },
-    { label: "Players Profile", icon: Trophy, route: "/pages/plaest" },
-    { label: "Organize Tournament", icon: Calendar, route: "/pagrnament" },
-    { label: "FirstAid", icon: Ticket, route: "/pages/faid" },
-    { label: "Settings", icon: Settings, route: "/pagdash" },
+    { label: "Settings", icon: Settings, route: "/pages/AdminDashboard/setting" },
   ];
 
   return (
     <motion.aside
       animate={{ width: sidebarOpen ? 288 : 80 }}
       transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-      className="h-screen overflow-hidden bg-gradient-to-b from-[#0f2744] via-[#0b1f38] to-[#07111f] border-r border-[#60a5fa]/25 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
+      className="h-screen overflow-hidden bg-green-500/10 bg-gradient-to-b border-r border-[#60a5fa]/25 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
     >
       <div className="flex min-h-0 flex-1 flex-col">
+
         {/* Header & Toggle Button */}
         <div className="flex items-center justify-between mb-10 overflow-hidden">
           <div className="flex items-center gap-3">
@@ -62,6 +52,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                   >
                     <Trophy className="text-sky-300 w-5 h-5" />
                   </motion.div>
+
                   <h1 className="text-lg font-bold whitespace-nowrap text-white">
                     Admin Dashboard
                   </h1>
@@ -103,6 +94,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                 }`}
               >
                 <Icon className="text-green-300 flex-shrink-0 w-5 h-5" />
+
                 <AnimatePresence mode="wait">
                   {sidebarOpen && (
                     <motion.span
@@ -124,20 +116,25 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
       {/* Logout Button */}
       <div className="mb-4">
         <motion.div
-          whileHover={{ x: 4, backgroundColor: "rgba(239, 68, 68, 0.15)" }}
+          whileHover={{
+            x: 4,
+            backgroundColor: "rgba(239, 68, 68, 0.15)",
+          }}
           whileTap={{ scale: 0.98 }}
-          onClick={() => navigate("/home")}
-          className="flex items-center gap-4 p-3 rounded-xl text-red-400 cursor-pointer transition-colors"
+          onClick={() => navigate("/pages/userDash")}
+          className="flex items-center gap-4 p-3 rounded-xl text-red-500 hover:text-red-400 font-bold cursor-pointer transition-colors"
         >
-          <LogOut  className="flex-shrink-0 w-5 h-5" />
+          <LogOut
+            className="flex-shrink-0 w-5 h-5 text-red-500"
+          />
+
           <AnimatePresence mode="wait">
             {sidebarOpen && (
               <motion.span
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
-                className="whitespace-nowrap text-sm font-semibold"
-                onClick = {() => navigate("/home")}
+                className="whitespace-nowrap text-sm font-bold text-red-500"
               >
                 Logout
               </motion.span>

@@ -152,33 +152,36 @@ export default function PlayerProfileForm() {
       dataToSend.append("profilePicture", profilePicture);
     }
 
-    try {
-        const response = await fetch(`${API_BASE_URL}/player-profiles/with-image`, {
-        method: "POST",
-        body: dataToSend, // Fetch configures the headers automatically for FormData
-      });
+   try {
+  const result = await API_BASE_URL(dataToSend);
 
-      if (!response.ok) {
-        throw new Error("Failed to save player profile. Check backend server logs.");
-      }
+  console.log("Success:", result);
 
-      const result = await response.json();
-      console.log("Success:", result);
-      
-      setMessage({ type: "success", text: "Profile registered and saved successfully!" });
-      
-      // Redirect back to the profile table display page after a short delay
-      setTimeout(() => {
-        navigate("/pages/playerform"); 
-      }, 2000);
+  setMessage({
+    type: "success",
+    text: "Profile registered and saved successfully!"
+  });
 
-    } catch (err) {
-      console.error(err);
-      setMessage({ type: "error", text: err.message || "Something went wrong." });
-    } finally {
-      setLoading(false);
-    }
-  };
+  // Redirect after 2 seconds
+  setTimeout(() => {
+    navigate("/pages/playerform");
+  }, 2000);
+
+} catch (err) {
+  console.error(err);
+
+  setMessage({
+    type: "error",
+    text: err.response?.data?.message ||
+         err.message ||
+         "Something went wrong."
+  });
+
+} finally {
+  setLoading(false);
+}
+
+
 
   return (
     <div className="min-h-screen bg-transparent text-white selection:bg-blue-500/30 relative overflow-hidden flex flex-col justify-between font-sans">
@@ -191,7 +194,7 @@ export default function PlayerProfileForm() {
       <div className="fixed w-[600px] h-[600px] bg-green-400/10 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
       {/* ===== HEADER ===== */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-50 backdrop-blur-xl border bg-green-500/10 border-green-500/30">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
           <div className="flex items-center gap-3">
             <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
@@ -235,11 +238,11 @@ export default function PlayerProfileForm() {
         )}
 
         {/* Main Request Form */}
-        <form onSubmit={handleSubmit} className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl shadow-2xl space-y-6">
+        <form onSubmit={handleSubmit} className="border bg-green-500/10 border-green-500/30 rounded-3xl p-8 backdrop-blur-xl shadow-2xl space-y-6">
           
           {/* PROFILE PICTURE UPLOAD STRIP */}
           <div className="flex flex-col items-center justify-center border-b border-white/10 pb-6">
-            <div className="relative group w-24 h-24 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
+            <div className="relative group w-24 h-24  rounded-2xl border bg-green-500/10 border-green-500/30 flex items-center justify-center overflow-hidden mb-3 shadow-inner">
               {previewUrl ? (
                 <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
               ) : (
@@ -254,8 +257,7 @@ export default function PlayerProfileForm() {
             <span className="text-xs text-white/40">Profile Image (Optional)</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6"> 
             {/* User ID Field */}
             <div className="space-y-2">
               <label className="text-xs font-semibold uppercase tracking-wider text-white/60 flex items-center gap-2">
@@ -268,7 +270,7 @@ export default function PlayerProfileForm() {
                 placeholder="Enter your system user numerical ID"
                 value={formData.userId}
                 onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+                className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
               />
             </div>
 
@@ -284,7 +286,7 @@ export default function PlayerProfileForm() {
                 placeholder="First and last name"
                 value={formData.fullName}
                 onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
               />
             </div>
 
@@ -298,7 +300,7 @@ export default function PlayerProfileForm() {
                 required
                 value={formData.position}
                 onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
               >
                 <option value="" disabled className="text-white/30">Select position...</option>
                 <option value="Goalkeeper">Goalkeeper</option>
@@ -322,7 +324,7 @@ export default function PlayerProfileForm() {
                 placeholder="Age"
                 value={formData.age}
                 onChange={handleChange}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
               />
             </div>
 
@@ -339,7 +341,7 @@ export default function PlayerProfileForm() {
               placeholder="e.g., 10 or 07"
               value={formData.jerseyNumber}
               onChange={handleChange}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
+              className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-mono"
             />
           </div>
 
@@ -354,7 +356,7 @@ export default function PlayerProfileForm() {
               placeholder="Write a brief overview of your playing career, strong foot, or milestones..."
               value={formData.bio}
               onChange={handleChange}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none leading-relaxed"
+              className="w-full border bg-green-500/10 border-green-500/30 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none leading-relaxed"
             />
           </div>
 
@@ -371,10 +373,11 @@ export default function PlayerProfileForm() {
       </div>
 
       {/* ===== FOOTER BAR ===== */}
-      <footer className="border-t border-white/5 py-4 text-center text-xs text-white/20 relative z-10 bg-white/5 backdrop-blur-xl">
+      <footer className="border-t  bg-green-500/10 border-green-500/30 py-4 text-center text-xs text-white/20 relative z-10  backdrop-blur-xl">
         &copy; 2026 SLIIT Football Club Administration Panel. All Rights Reserved.
       </footer>
       
     </div>
   );
+}
 }

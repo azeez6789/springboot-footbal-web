@@ -1,0 +1,60 @@
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import Logo from "../../assets/opt3.png";
+import Animnlayout from "../../component/AdminDashboard/AdminLayout";
+import { getAllTournaments, deleteTournament } from "../../services/tournamentService";
+
+// Interactive Particle Constellation Canvas Component
+
+
+export default function TournamentPage() {
+
+ 
+
+  
+
+  // Filter tournaments matching the search query based on tournament name or organizer full name
+ 
+
+  return (
+    <Animnlayout>
+      <div className="min-h-screen bg-transparent text-white overflow-y-auto rounded-2xl relative font-sans">
+        
+        {/* ================= BACKGROUND CANVAS & ORBS ================= */}
+        
+        <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
+        <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
+
+        {/* ================= HEADER ================= */}
+        <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+            <div className="flex items-center gap-3">
+              <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+              <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+            </div>
+
+            <nav className="hidden md:flex flex-1 justify-center gap-6 text-white/70 text-xl font-bold">
+              <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+              <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+              <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+              <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+              <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+            </nav>  
+          </div>
+        </header>
+
+        {/* ================= PAGE TITLE & SEARCH BAR ================= */}
+    
+
+      
+      
+
+        {/* ================= FOOTER ================= */}
+        <footer className="text-center py-8 border-t border-white/10 text-white/50 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
+          © 2026 SLIIT Football Tournament System. All Rights Reserved.
+        </footer>
+
+      </div>
+    </Animnlayout>
+  );
+}

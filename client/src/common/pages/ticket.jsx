@@ -148,7 +148,7 @@ export default function TicketPage() {
       <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
       {/* ================= HEADER ================= */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-50  backdrop-blur-xl border bg-green-500/10 border-green-500/30">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
 
           <div className="flex items-center gap-3">
@@ -189,7 +189,7 @@ export default function TicketPage() {
       {/* ================= ASK QUESTION BOX ================= */}
       <section className="max-w-4xl mx-auto px-6 relative z-10">
 
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
+        <div className="border bg-green-500/10 border-green-500/30 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
 
           <h2 className="text-xl font-bold mb-4">Submit Your Question</h2>
 
@@ -200,7 +200,7 @@ export default function TicketPage() {
               value={form.question}
               onChange={handleChange}
               placeholder="Type your question about SLIIT Football..."
-              className="w-full h-32 p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/30 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
+              className="w-full h-32 p-4 rounded-xl border bg-green-500/10 border-green-500/30 text-white placeholder-white/30 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
             />
 
             <button
@@ -226,7 +226,7 @@ export default function TicketPage() {
           {tickets.map((t) => (
             <div
               key={t.id}
-              className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-lg flex flex-col justify-between"
+              className="border bg-green-500/10 border-green-500/30 rounded-2xl p-6 backdrop-blur-xl shadow-lg flex flex-col justify-between"
             >
 
               <div>
@@ -273,7 +273,7 @@ export default function TicketPage() {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="p-5 bg-white/5 border border-white/10 rounded-xl backdrop-blur-xl hover:border-white/20 transition-all"
+              className="p-5 border bg-green-500/10 border-green-500/30 rounded-xl backdrop-blur-xl  transition-all"
             >
               <h3 className="font-bold text-base">General Question {i + 1}</h3>
               <p className="text-white/60 text-sm mt-2 leading-relaxed">
@@ -286,7 +286,7 @@ export default function TicketPage() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="text-center py-8 border-t border-white/10 text-white/50 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
+      <footer className="text-center py-8 border-t bg-green-500/10 border-green-500/30 text-white/50 text-xs relative z-10 backdrop-blur-xl">
         © 2026 SLIIT Football Support System. All Rights Reserved.
       </footer>
 

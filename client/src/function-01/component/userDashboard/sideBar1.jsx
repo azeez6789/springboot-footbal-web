@@ -21,16 +21,16 @@ export default function SideBar1({ sidebarOpen, setSidebarOpen }) {
     { label: "Dashboard", icon: LayoutDashboard, route: "/pages/userDash" },
     { label: "Medical & First Aid", icon: Users, route: "/pages/medical" },
     { label: "Players Profile", icon: Trophy, route: "/pages/tab3" },
-    { label: "Organize Tournament", icon: Calendar, route: "/pages/tab4" },
+    { label: "Tournament Registration ", icon: Calendar, route: "/pages/userDashbord/udash" },
     { label: "Tickets", icon: Ticket, route: "/pages/tab5" },
-    { label: "Settings", icon: Settings, route: "/pages/udash" },
+    { label: "Settings", icon: Settings, route: "/pages/userdashboard/setting" },
   ];
 
   return (
     <motion.aside
       animate={{ width: sidebarOpen ? 288 : 80 }}
       transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-      className="h-screen overflow-hidden bg-gradient-to-b from-[#0f2744] via-[#0b1f38] to-[#07111f] border-r border-[#60a5fa]/25 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
+      className="h-screen overflow-hidden bg-gradient-to-b bg-green-500/10  border-r border-[#60a5fa]/25 backdrop-blur-xl p-5 flex flex-col justify-between flex-shrink-0 z-20 relative select-none"
     >
       <div className="flex min-h-0 flex-1 flex-col">
         {/* Header Area */}

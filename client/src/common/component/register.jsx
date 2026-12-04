@@ -171,7 +171,7 @@ export default function Register() {
       <div className="absolute w-72 h-72 bg-green-400/20 rounded-full blur-3xl bottom-10 right-10 pointer-events-none z-0" />
 
       {/* REGISTER CARD */}
-      <div className="w-full max-w-md p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl z-10 mx-4">
+      <div className="w-full max-w-md p-8 rounded-2xl border bg-green-500/10 border-green-500/30 backdrop-blur-xl shadow-2xl z-10 mx-4">
 
         {/* LOGO */}
         <div className="flex justify-center mb-4">
@@ -194,7 +194,7 @@ export default function Register() {
             placeholder="Full Name"
             value={formData.fullName}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
             required
           />
 
@@ -204,7 +204,7 @@ export default function Register() {
             placeholder="Username"
             value={formData.username}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
             required
           />
 
@@ -214,7 +214,7 @@ export default function Register() {
             placeholder="Email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
             required
           />
 
@@ -224,7 +224,7 @@ export default function Register() {
             placeholder="Phone Number"
             value={formData.phoneNumber}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
           />
 
           <input
@@ -232,14 +232,14 @@ export default function Register() {
             name="dob"
             value={formData.dob}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm [color-scheme:dark]"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm [color-scheme:dark]"
           />
 
           <select
             name="role"
             value={formData.role}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
           >
             <option value="fan" className="bg-slate-900 text-white">Fan</option>
             <option value="player" className="bg-slate-900 text-white">Player</option>
@@ -252,7 +252,7 @@ export default function Register() {
             placeholder="Password"
             value={formData.password}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-blue-400 focus:bg-white/10 outline-none transition-all text-sm"
             required
           />
 
@@ -262,7 +262,7 @@ export default function Register() {
             placeholder="Confirm Password"
             value={formData.confirmPassword}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
+            className="w-full px-4 py-3 rounded-xl border bg-green-500/10 border-green-500/30 placeholder-white/30 text-white focus:border-green-400 focus:bg-white/10 outline-none transition-all text-sm"
             required
           />
 
