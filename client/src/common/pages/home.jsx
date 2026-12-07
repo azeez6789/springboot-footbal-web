@@ -5,6 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { createPlayerProfileWithImage, getAllUsers } from '../services/userService';
 import StarryBackground from '../../function-01/component/StarryBackground';
 
+
+
+
 export default function ParkingLandingPage() {
   const [openFaq, setOpenFaq] = useState(null);
   const navigate = useNavigate();
@@ -142,7 +145,7 @@ const COLORS = {
 
             <nav className="hidden md:flex gap-8 text-white/80 text-sm">
               <a onClick={() => navigate('/pages/admindash')} className="hover:text-white cursor-pointer">Home</a>
-              <a onClick={() => navigate('/pages/playerform')} className="hover:text-white cursor-pointer">Request</a>
+            
               <a onClick={() => setShowProfileForm(true)} className="hover:text-white cursor-pointer font-semibold text-blue-400">Profile</a>
               <a onClick={() => navigate('/pages/tournament')} className="hover:text-white cursor-pointer">Tournaments</a>
               <a onClick={() => navigate('/pages/event')} className="hover:text-white cursor-pointer">Events</a>

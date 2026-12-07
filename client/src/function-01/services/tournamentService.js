@@ -14,6 +14,11 @@ export const getAllTournaments=()=>{
     return api.get("/tournaments");
 };
 
+export const getAllTournamentApplications = async () => {
+    const response = await api.get("/player-profiles1");
+    return response.data;
+};
+
 // DELETE
 export const deleteTournament=(id)=>{
     return api.delete(`/tournaments/${id}`);

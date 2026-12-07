@@ -13,6 +13,7 @@ import Tab5 from "../function-01/pages/userDashboard/tab5";
 import Faid from "../function-01/pages/AdminDashboard/firstaid";
 import Setting from "../function-01/pages/AdminDashboard/setting";
 import UserSetting from "../function-01/pages/userDashboard/useSetting";
+import Trequests from "../function-01/pages/AdminDashboard/Trequests";
 
 
 const function_01 = [
@@ -32,6 +33,7 @@ const function_01 = [
     {path : "/pages/firstaid" , element : <Faid/>},
     {path : "/pages/AdminDashboard/setting" , element : <Setting/>},
     {path : "/pages/userdashboard/setting" , element : <UserSetting/>},
+    {path:"/pages/AdminDashboard/Trequests" , element : <Trequests/>},
 
 
 

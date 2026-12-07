@@ -24,6 +24,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
     { label: "Players Profile", icon: Trophy, route: "/pages/playerRequest" },
     { label: "Organize Tournament", icon: Calendar, route: "/pages/tournament" },
     { label: "FirstAid", icon: Ticket, route: "/pages/firstaid" },
+    { label: "Tournament Request", icon: Ticket, route: "/pages/AdminDashboard/Trequests" },
     { label: "Settings", icon: Settings, route: "/pages/AdminDashboard/setting" },
   ];
 

@@ -3,6 +3,9 @@ package com.example.project.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+import org.aspectj.lang.annotation.Before;
+import org.hibernate.Hibernate;
+
 @Entity
 @Table(name = "first_aid_applications")
 public class FirstAidApplication {
@@ -31,8 +34,18 @@ public class FirstAidApplication {
 
     private String jerseyNumber;
 
+    // Without @Column(columnDefinition = "TEXT")
+    // Hibernate normally creates a database column with the VARCHAR data type.
+    // Usually supports up to 255 characters by default.
+    // Suitable forshort text values.
+
     @Column(columnDefinition = "TEXT")
     private String bio;
+
+    // With @Column(columnDefinition = "TEXT")
+    // Hibernate creates a database column using the SQL TEXT data type.
+    // Supports much longer text.
+    // Suitable for large descriptions and long file paths.
 
     private String medicalReportFileName;
 
@@ -43,6 +56,12 @@ public class FirstAidApplication {
 
     public FirstAidApplication() {
     }
+
+    // @PrePersist is a JPA lifecycle annotation used to automatically execute a
+    // method before a new record is saved (inserted) into the database for the
+    // first time.
+    // PrePersist = Before saving a new record.
+    // PreUpdate = Before updating an existing record.
 
     @PrePersist
     public void onCreate() {
