@@ -1,6 +1,8 @@
 import React from "react";
 import AdminLayout from "../../component/userDashboard/AdminLayout1";
 import { motion } from "framer-motion";
+import Logo from "../../assets/opt3.png";
+
 import {
   Users,
   Trophy,
@@ -61,6 +63,7 @@ export default function AdminDashboard() {
 
   return (
     <AdminLayout>
+      <div className=" border border-green-500 bg-green-500-50  backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full max-w-full relative overflow-hidden">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -68,17 +71,40 @@ export default function AdminDashboard() {
         className="max-w-full space-y-8"
       >
         {/* HEADER */}
+
+        <header className="sticky top-0 z-50     ">
+                  <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                    <div className="flex items-center gap-3">
+                      <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                      <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                    </div>
+        
+                    <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                      <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                      <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                      <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                      <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                      <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                    </nav>
+        
+                    <div className="flex gap-3 text-sm font-medium">
+                      <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                      <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                    </div>
+                  </div>
+                </header>
+        
         <div 
           variants={itemVariants}
-          className="flex flex-wrap justify-between items-center bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 gap-4"
+          className="flex flex-wrap justify-between items-center bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-6 gap-4"
         >
           <div>
-            <h1 className="text-3xl font-bold text-white">User Dashboard</h1>
-            <p className="text-white/60 mt-1">Manage SLIIT Football Platform</p>
+            <h1 className="text-3xl font-bold text-green-400">User Dashboard</h1>
+            <p className="text-white/60 mt-1">Manage user dashboard as you well</p>
           </div>
 
           <div className="flex items-center gap-4 flex-wrap">
-            <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl focus-within:border-blue-400 transition-colors">
+            <div className="flex items-center gap-2  border border-green-500 px-4 py-2 rounded-xl focus-within:border-blue-400 transition-colors">
               <Search size={18} className="text-white/50" />
               <input 
                 placeholder="Search..." 
@@ -101,12 +127,12 @@ export default function AdminDashboard() {
             return (
               <div
                 key={index}
-                className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 hover:bg-white/10 transition-all"
+                className="border-green-500 border bg-green-500/10  backdrop-blur-xl rounded-2xl p-6 transition-all"
               >
                 <div className="flex justify-between items-center">
                   <div>
                     <p className="text-white/60 text-sm">{item.title}</p>
-                    <h2 className="text-3xl font-bold text-white mt-2">{item.value}</h2>
+                    <h2 className="text-3xl font-bold text-green-400 mt-2">{item.value}</h2>
                     <div className="flex items-center gap-1.5 text-green-400 text-sm mt-3">
                       <TrendingUp size={16} />
                       <span>{item.growth}</span>
@@ -123,10 +149,10 @@ export default function AdminDashboard() {
 
         {/* ANALYTICS & SYSTEM STATUS */}
         <div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+          <div className="lg:col-span-2 border-green-500 border bg-green-500/10 backdrop-blur-xl rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-6">
               <Activity className="text-blue-400" />
-              <h2 className="text-2xl font-bold text-white">Performance Analytics</h2>
+              <h2 className="text-2xl font-bold text-green-400">Performance Analytics</h2>
             </div>
 
             <div className="h-56 flex items-end gap-3 pt-4 overflow-x-auto">
@@ -136,7 +162,7 @@ export default function AdminDashboard() {
                     initial={{ height: "0%" }}
                     animate={{ height: `${height}%` }}
                     transition={{ duration: 1, delay: 0.2 + index * 0.1 }}
-                    className="w-full bg-gradient-to-t from-blue-500 to-green-400 rounded-t-xl group-hover:brightness-125 transition-all relative"
+                    className="w-full bg-gradient-to-t from-blue-500 bg-green-500/10 to-green-400 rounded-t-xl group-hover:brightness-125 transition-all relative"
                   />
                 </div>
               ))}
@@ -149,7 +175,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+          <div className="border-green-500 border bg-green-500/10 backdrop-blur-xl rounded-2xl p-6">
             <h2 className="text-xl font-bold text-white mb-6">System Status</h2>
             <div className="space-y-4">
               {[
@@ -160,7 +186,7 @@ export default function AdminDashboard() {
               ].map((status, index) => {
                 const StatusIcon = status.icon;
                 return (
-                  <div key={index} className="flex justify-between items-center p-2 rounded-lg hover:bg-white/5 text-white">
+                  <div key={index} className="flex justify-between items-center p-2 rounded-lg  text-green-400">
                     <span className="text-white/80">{status.name}</span>
                     <StatusIcon className={status.color} size={20} />
                   </div>
@@ -171,27 +197,27 @@ export default function AdminDashboard() {
         </div>
 
         {/* PLAYER MANAGEMENT */}
-        <div variants={itemVariants} className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+        <div variants={itemVariants} className="border-green-500 bg-green-500/10 border backdrop-blur-xl rounded-2xl p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-white">Player Management</h2>
+            <h2 className="text-2xl font-bold text-green-400">Player Management</h2>
             <button className="px-5 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-green-400 text-black font-semibold">
               View All
             </button>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-white">
+            <table className="w-full text-left mb-5 text-white">
               <thead>
-                <tr className="border-b border-white/10 text-white/50 text-sm">
-                  <th className="pb-4 font-normal">Player</th>
-                  <th className="pb-4 font-normal">Position</th>
-                  <th className="pb-4 font-normal">Team</th>
-                  <th className="pb-4 font-normal">Status</th>
+                <tr className="border-b  border-green-500  mb-5 text-white/50 text-sm">
+                  <th className="pb-4 font-bold text-2xl">Player</th>
+                  <th className="pb-4 font-bold text-2xl">Position </th>
+                  <th className="pb-4 font-bold text-2xl">Team</th>
+                  <th className="pb-4 font-bold text-2xl">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {players.map((player, index) => (
-                  <tr key={index} className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                  <tr key={index} className="transition-colors">
                     <td className="py-4 font-semibold">{player.name}</td>
                     <td className="text-white/70">{player.position}</td>
                     <td className="text-white/70">{player.team}</td>
@@ -212,9 +238,9 @@ export default function AdminDashboard() {
         </div>
 
         {/* TOURNAMENT CARDS */}
-        <div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div variants={itemVariants} className=" bg-green-500/10 grid grid-cols-1 md:grid-cols-3 gap-6">
           {tournaments.map((tour, index) => (
-            <div key={index} className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between text-white">
+            <div key={index} className="border-green-500 border   bg-green-500/10 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between text-green-400">
               <div>
                 <div className="flex justify-between items-center">
                   <Trophy className="text-yellow-400" />
@@ -236,14 +262,14 @@ export default function AdminDashboard() {
 
         {/* RECENT ACTIVITIES & QUICK ACTIONS */}
         <div variants={itemVariants} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+          <div className="border-green-500 border bg-green-500/10 backdrop-blur-xl rounded-2xl p-6">
             <div className="flex items-center gap-3 mb-6">
               <Activity className="text-blue-400" />
               <h2 className="text-2xl font-bold text-white">Recent Activities</h2>
             </div>
             <div className="space-y-3">
               {activities.map((item, index) => (
-                <div key={index} className="flex items-center justify-between bg-white/5 border border-white/10 rounded-xl p-4">
+                <div key={index} className="flex items-center justify-between border-green-500 border  rounded-xl p-4">
                   <div className="flex items-center gap-3">
                     <span className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse" />
                     <p className="text-white/80 text-sm">{item}</p>
@@ -254,14 +280,14 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+          <div className=" border border-green-500 bg-green-500/10 backdrop-blur-xl rounded-2xl p-6">
             <h2 className="text-2xl font-bold text-white mb-6">Quick Actions</h2>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Add Player", icon: Users, color: "border-blue-400/20 text-blue-400 bg-blue-500/20" },
-                { label: "Create Tournament", icon: Trophy, color: "border-green-400/20 text-green-400 bg-green-500/20" },
-                { label: "Schedule Match", icon: Calendar, color: "border-yellow-400/20 text-yellow-400 bg-yellow-500/20" },
-                { label: "Manage Tickets", icon: Ticket, color: "border-purple-400/20 text-purple-400 bg-purple-500/20" }
+                { label: "Add Player", icon: Users, color: "border border-green-500 text-blue-400 " },
+                { label: "Create Tournament", icon: Trophy, color: "border border-green-500 text-blue-400" },
+                { label: "Schedule Match", icon: Calendar, color: "border border-green-500 text-blue-400" },
+                { label: "Manage Tickets", icon: Ticket, color: "border border-green-500 text-blue-400" }
               ].map((action, index) => {
                 const ActionIcon = action.icon;
                 return (
@@ -276,7 +302,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* TOP PERFORMERS */}
-        <div variants={itemVariants} className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+        <div variants={itemVariants} className=" border-green-500 bg-green-500/10 border  backdrop-blur-xl rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <Award className="text-yellow-400" />
             <h2 className="text-2xl font-bold text-white">Top Performers</h2>
@@ -287,7 +313,7 @@ export default function AdminDashboard() {
               { title: "Best Assist", name: "K. Silva", stat: "10 Assists", color: "text-green-300" },
               { title: "MVP Player", name: "M. Fernando", stat: "Season MVP", color: "text-blue-300" }
             ].map((performer, index) => (
-              <div key={index} className="bg-white/5 rounded-xl p-5 border border-white/10 text-white">
+              <div key={index} className="border-green-500 rounded-xl p-5 border  text-white">
                 <h3 className="font-bold text-sm text-white/80">{performer.title}</h3>
                 <p className="text-lg font-semibold mt-2">{performer.name}</p>
                 <span className={`text-sm font-medium ${performer.color}`}>{performer.stat}</span>
@@ -297,10 +323,11 @@ export default function AdminDashboard() {
         </div>
 
         {/* FOOTER */}
-        <footer className="text-center text-white/50 py-8 border-t border-white/10">
+        <footer className="mt-30 text-center text-white/50 bg-green-500/10 py-8 border-t border-green-500">
           <p>© 2026 SLIIT Football Admin Dashboard</p>
         </footer>
       </motion.div>
+      </div>
     </AdminLayout>
   );
 }

@@ -1,101 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "../assets/opt3.png";
+import StarryBackground from '../../function-01/component/StarryBackground';
+
 
 // Interactive Particle Constellation Canvas Component
-const StarryBackground = () => {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    // Dynamic particle density based on screen dimensions
-    const particleCount = Math.floor((width * height) / 10000);
-    const particles = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        radius: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.3,
-      });
-    }
-
-    // Canvas render loop
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Particle position update
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Screen collision/bounce
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        // Draw individual star point
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
-        ctx.fill();
-
-        // Connect nearby points with glowing lines
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 110;
-
-          if (dist < maxDist) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
-};
 
 export default function TicketPage() {
   const navigate = useNavigate();
@@ -148,7 +57,7 @@ export default function TicketPage() {
       <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
       {/* ================= HEADER ================= */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-50  backdrop-blur-xl border bg-green-500/10 border-green-500/30">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
 
           <div className="flex items-center gap-3">
@@ -189,7 +98,7 @@ export default function TicketPage() {
       {/* ================= ASK QUESTION BOX ================= */}
       <section className="max-w-4xl mx-auto px-6 relative z-10">
 
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
+        <div className="border bg-green-500/10 border-green-500/30 backdrop-blur-xl rounded-2xl p-6 shadow-2xl">
 
           <h2 className="text-xl font-bold mb-4">Submit Your Question</h2>
 
@@ -200,7 +109,7 @@ export default function TicketPage() {
               value={form.question}
               onChange={handleChange}
               placeholder="Type your question about SLIIT Football..."
-              className="w-full h-32 p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder-white/30 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
+              className="w-full h-32 p-4 rounded-xl border bg-green-500/10 border-green-500/30 text-white placeholder-white/30 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
             />
 
             <button
@@ -226,7 +135,7 @@ export default function TicketPage() {
           {tickets.map((t) => (
             <div
               key={t.id}
-              className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-lg flex flex-col justify-between"
+              className="border bg-green-500/10 border-green-500/30 rounded-2xl p-6 backdrop-blur-xl shadow-lg flex flex-col justify-between"
             >
 
               <div>
@@ -273,7 +182,7 @@ export default function TicketPage() {
           {Array.from({ length: 6 }).map((_, i) => (
             <div
               key={i}
-              className="p-5 bg-white/5 border border-white/10 rounded-xl backdrop-blur-xl hover:border-white/20 transition-all"
+              className="p-5 border bg-green-500/10 border-green-500/30 rounded-xl backdrop-blur-xl  transition-all"
             >
               <h3 className="font-bold text-base">General Question {i + 1}</h3>
               <p className="text-white/60 text-sm mt-2 leading-relaxed">
@@ -286,7 +195,7 @@ export default function TicketPage() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="text-center py-8 border-t border-white/10 text-white/50 text-xs relative z-10 bg-white/5 backdrop-blur-xl">
+      <footer className="text-center py-8 border-t bg-green-500/10 border-green-500/30 text-white/50 text-xs relative z-10 backdrop-blur-xl">
         © 2026 SLIIT Football Support System. All Rights Reserved.
       </footer>
 

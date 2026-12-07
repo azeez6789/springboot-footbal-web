@@ -187,6 +187,7 @@ export default function RegisterRequest() {
   return (
      <AdminLayout>
     <div className="min-h-screen bg-transparent text-white  rounded-2xl selection:bg-blue-500/30 relative overflow-hidden font-sans">
+      <div className=" border border-green-500  backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full max-w-full relative overflow-hidden">
 
       {/* ===== CONNECTED STARS CANVAS BACKGROUND ===== */}
       <StarryBackground />
@@ -196,48 +197,40 @@ export default function RegisterRequest() {
       <div className="fixed w-[600px] h-[600px] bg-green-400/10 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
       {/* ===== HEADER ===== */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
-
-          <div className="flex items-center gap-3">
-            <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
-            <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
-          </div>
-
-          <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
-            <button onClick={() => navigate("/home")} className="hover:text-white transition-colors">Home</button>
-            <button className="text-blue-400 font-semibold">Requests</button>
-            <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
-          </nav>
-
-         <div className="flex gap-3 text-sm font-medium">
-            <button 
-              onClick={() => navigate("/component/login")} 
-              className="px-4 py-2 bg-white/10 hover:bg-white/15 transition-all rounded-xl"
-            >
-              Login
-            </button>
-            <button 
-              onClick={() => navigate("/component/register")} 
-              className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 hover:opacity-90 transition-all text-black rounded-xl"
-            >
-              Join
-            </button>
-            </div>
-          </div>
-      </header>
+    <header className="sticky top-0 z-50    ">
+                      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                        <div className="flex items-center gap-3">
+                          <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                          <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                        </div>
+            
+                        <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                          <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                          <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                          <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                          <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                          <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                        </nav>
+            
+                        <div className="flex gap-3 text-sm font-medium">
+                          <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                          <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                        </div>
+                      </div>
+                    </header>
+                 
 
       {/* ===== CONTENT ===== */}
       <div className="max-w-7xl mx-auto px-6 py-10 relative z-10">
 
         {/* ===== USERS TABLE CONTAINER ===== */}
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-2xl">
+        <div className="border-green-500  bg-green-500/10 border rounded-2xl p-6 backdrop-blur-xl shadow-2xl">
           <div className="flex justify-between items-center mb-6">
             <div>
               <h2 className="text-2xl font-bold tracking-tight">Registered Users</h2>
               <p className="text-xs text-white/40 mt-1">Manage platform accounts and authorization details.</p>
             </div>
-            <div className="bg-white/5 px-3 py-1.5 rounded-lg border border-white/5 text-xs text-blue-400 font-mono">
+            <div className=" px-3 py-1.5 rounded-lg border border-white/5 text-xs text-blue-400 font-mono">
               Total Records: {users.length}
             </div>
           </div>
@@ -309,6 +302,7 @@ export default function RegisterRequest() {
       
 
       </div>
+       </div>
     </div>
     </AdminLayout>
   );

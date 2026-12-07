@@ -1,0 +1,291 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import AdminLayout from "../../component/AdminDashboard/AdminLayout";
+import Logo from "../../../common/assets/opt3.png";
+import { getAllTournamentApplications } from "../../services/tournamentService";
+import {
+  User,
+  Search,
+  Mail,
+  GraduationCap,
+  CalendarDays,
+  CircleDollarSign,
+} from "lucide-react";
+
+export default function TournamentRequests() {
+  const navigate = useNavigate();
+
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    fetchApplications();
+  }, []);
+
+  const fetchApplications = async () => {
+    try {
+
+       setLoading(true);
+      setError(null);
+
+      const data = await getAllTournamentApplications();
+      setApplications(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error("Error fetching tournament applications:", error);
+      setError("Failed to load tournament applications.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  const filtered = applications.filter((item) =>
+    [
+      item.fullName,
+      item.emailAddress,
+      item.teamName,
+      item.cname,
+      item.vname,
+    ].some((value) =>
+      String(value ?? "").toLowerCase().includes(search.toLowerCase())
+    )
+  );
+
+  return (
+    <AdminLayout>
+      {/* this is for outline bog card border all inside this */}
+        <div className="border border-green-500 backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full relative overflow-hidden">
+
+{/* this are for the background blur circle */}
+        <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
+        <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
+
+
+          {/* HEADER */}
+          <header className="sticky top-0 z-50 mb-15    ">
+                                    <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                                      <div className="flex items-center gap-3">
+                                        <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                                        <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                                      </div>
+                          
+                                      <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                                        <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                                        <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                                        <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                                        <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                                        <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                                      </nav>
+                          
+                                      <div className="flex gap-3 text-sm font-medium">
+                                        <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                                        <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                                      </div>
+                                    </div>
+                                  </header>   
+
+
+        {/* TITLE */}
+        <div className="flex justify-between items-start mb-6 relative z-10">
+
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              Tournament Requests
+            </h1>
+
+            <p className="text-white/50 text-sm mt-1">
+              Review tournament and match applications submitted by teams.
+            </p>
+          </div>
+
+{/* here applications.length is used to display the total number of applications */}
+          <span className="text-xs bg-white/5 border border-white/10 px-3 py-2 rounded-lg text-white/70">
+            Total Requests: {applications.length}
+          </span>
+
+        </div>
+
+         <div className="relative mb-8 z-10">
+
+          <Search
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40"
+            size={18}
+          />
+
+          <input
+            type="text"
+            placeholder="Search by name, email, team, or captain..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-white/40 outline-none focus:border-blue-400/50"
+          />
+
+        </div>
+
+
+        {/* LOADING */}
+        {loading && (
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-white/50 relative z-10">
+
+            <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+
+            <span className="text-xs tracking-widest uppercase">
+              Loading Tournament Requests...
+            </span>
+
+          </div>
+        )}
+
+
+         {/* ERROR */}
+                {error && (
+                  <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl text-center text-red-400 relative z-10">
+                    {error}
+                  </div>
+                )}
+        
+                {/* TOURNAMENT REQUEST CARDS */}
+                {!loading && !error && (
+        
+                  filtered.length === 0 ? (
+        
+                    <div className="text-center py-20 border border-white/10 rounded-2xl relative z-10">
+        
+                      <GraduationCap size={35} className="mx-auto mb-3 text-white/30" />
+        
+                      <p className="text-white/40 italic text-sm">
+                        No tournament requests found.
+                      </p>
+        
+                    </div>) : (
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
+
+
+
+
+     {filtered.map((item) => (
+     
+                     <div
+                       key={item.id}
+                       className=" border border-green-500/60 rounded-2xl p-6 text-white w-full transition-all duration-300"
+                     >
+     
+                       {/* CARD HEADER */}
+                       <div className="flex items-center gap-4 mb-6">
+     
+                         <div className="w-14 h-14 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
+                           <User size={28} />
+                         </div>
+     
+                         <div className="min-w-0">
+     
+                           <h3 className="font-bold text-lg text-white leading-tight">
+                             {item.fullName || "Unknown Player"}
+                           </h3>
+     
+                           <p className="text-xs text-white/50 mt-1">
+                             Team: {item.teamName || "-"}
+                           </p>
+     
+                           <span className="inline-block mt-2 px-2.5 py-1 rounded-md bg-blue-600/30 border border-blue-500/40 text-[10px] font-semibold text-blue-300 uppercase">
+                             Tournament Request
+                           </span>
+     
+                         </div>
+     
+                       </div>
+     
+                       {/* EMAIL */}
+                       <div className="flex items-center gap-2 mb-4 text-xs">
+     
+                         <Mail size={15} className="text-blue-400 shrink-0" />
+     
+                         <span className="text-white/70 break-all">
+                           {item.emailAddress || "-"}
+                         </span>
+     
+                       </div>
+     
+                       {/* CAPTAIN */}
+                       <div className="flex items-center gap-2 mb-4 text-xs">
+     
+                         <User size={16} className="text-green-400 shrink-0" />
+     
+                         <span className="text-white/70">
+                           Captain: {item.cname || "-"}
+                         </span>
+     
+                       </div>
+     
+                       {/* INJURY DETAILS */}
+                       <div className="grid grid-cols-2 gap-4 text-xs mb-5">
+     
+                         <div>
+                           <span className="text-white/40 block mb-1">
+                             Amount Paid
+                           </span>
+     
+                           <span className="font-semibold text-white text-sm">
+                             {item.uploadedAmount ?? "-"}
+                           </span>
+                         </div>
+     
+                         <div>
+                           <span className="text-white/40 block mb-1">
+                             Registration Date
+                           </span>
+     
+                           <span className="font-semibold text-white text-sm">
+                             {item.date || "-"}
+                           </span>
+                         </div>
+     
+                         <div>
+                           <span className="text-white/40 block mb-1">
+                             Submitted
+                           </span>
+     
+                           <span className="font-semibold text-white text-sm">
+                             {item.submittedAt ? new Date(item.submittedAt).toLocaleString() : "-"}
+                           </span>
+                         </div>
+     
+                       </div>
+     
+                       {/* PAYMENT RECEIPT */}
+                       {item.paymentReceipt && (
+                         <div className="flex items-center gap-2 text-xs text-blue-300 mb-3">
+                           <CircleDollarSign size={15} />
+                           Payment Receipt: {item.paymentReceipt}
+                         </div>
+                       )}
+     
+                       {/* FOOTER */}
+                       <div className="flex items-center justify-between border-t border-white/10 pt-4">
+     
+                         <span className="text-[10px] text-white/40 uppercase tracking-wider">
+                           Tournament Application
+                         </span>
+     
+                         <span className="text-xs text-green-400 flex items-center gap-1">
+                           <CalendarDays size={13} />
+                           Submitted
+                         </span>
+     
+                       </div>
+     
+                     </div>
+     
+                   ))}
+     
+                 </div>
+                    )
+                  )}
+
+    </div>
+    </AdminLayout>
+  );
+}

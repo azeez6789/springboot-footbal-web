@@ -52,7 +52,7 @@ const StarryBackground = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
+        ctx.fillStyle = `rgba(59, 130, 246, ${p.alpha})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -67,7 +67,7 @@ const StarryBackground = () => {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
             const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -136,7 +136,7 @@ export default function TournamentPage() {
 
   return (
     <Animnlayout>
-      <div className="min-h-screen bg-transparent text-white overflow-y-auto rounded-2xl relative font-sans">
+      <div className="min-h-screen border  border-green-500/30 text-white overflow-y-auto rounded-2xl relative font-sans">
         
         {/* ================= BACKGROUND CANVAS & ORBS ================= */}
         <StarryBackground />
@@ -144,27 +144,28 @@ export default function TournamentPage() {
         <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
         {/* ================= HEADER ================= */}
-        <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
-            <div className="flex items-center gap-3">
-              <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
-              <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
-            </div>
+         <header className="sticky top-0 z-50  mt-5    ">
+                                   <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
+                                     <div className="flex items-center gap-3">
+                                       <img src={Logo} alt="SLIIT Logo" className="w-10 h-10 object-contain" />
+                                       <h1 className="font-bold tracking-wider text-sm md:text-base">SLIIT FOOTBALL</h1>
+                                     </div>
+                         
+                                     <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
+                                       <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
+                                       <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
+                                       <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
+                                       <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
+                                       <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
+                                     </nav>
+                         
+                                     <div className="flex gap-3 text-sm font-medium">
+                                       <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
+                                       <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
+                                     </div>
+                                   </div>
+                                 </header>   
 
-            <nav className="hidden md:flex gap-6 text-white/70 text-sm font-medium">
-              <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
-              <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
-              <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
-              <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
-              <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
-            </nav>
-
-            <div className="flex gap-3 text-sm font-medium">
-              <button onClick={() => navigate("/component/login")} className="px-4 py-2 bg-white/15 hover:bg-white/20 transition-all rounded-xl">Login</button>
-              <button onClick={() => navigate("/component/register")} className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold rounded-xl hover:opacity-90 transition-all">Join</button>
-            </div>
-          </div>
-        </header>
 
         {/* ================= PAGE TITLE & SEARCH BAR ================= */}
         <section className="max-w-7xl mx-auto px-6 pt-10 relative z-10">
@@ -175,12 +176,12 @@ export default function TournamentPage() {
             </div>
             
             <div className="flex items-center gap-4 w-full md:w-auto">
-              <div className="bg-white/5 px-3 py-2 rounded-xl border border-white/10 text-xs text-blue-400 font-mono">
+              <div className=" px-3 py-2 rounded-xl border bg-green-500/10 border-green-500/30 text-xs text-blue-400 font-mono">
                 Total Tournaments: {tournaments.length}
               </div>
               <button
                 onClick={() => navigate("/component/tounform")}
-                className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold text-sm rounded-xl hover:opacity-90 transition-all whitespace-nowrap"
+                className="px-4 py-2 bg-gradient-to-r from-blue-500 to-green-400 text-black font-bold text-sm rounded-xl border-green-500/30 transition-all whitespace-nowrap"
               >
                 Organize Tournament
               </button>
@@ -199,7 +200,7 @@ export default function TournamentPage() {
               placeholder="Search by tournament name or organizer..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-blue-500/50 backdrop-blur-xl transition-all"
+              className="w-full border bg-green-500/10 border-green-500/30 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-blue-500/50 backdrop-blur-xl transition-all"
             />
           </div>
         </section>
@@ -220,15 +221,15 @@ export default function TournamentPage() {
               {filteredTournaments.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col justify-between hover:border-white/20 transition-all"
+                  className="  bg-green-500/10 border-green-500/30 border rounded-2xl p-6 backdrop-blur-xl shadow-2xl flex flex-col justify-between  transition-all"
                 >
                   <div>
                     {/* Top row: Logo/Avatar & Title */}
                     <div className="flex items-center gap-4 mb-5">
                       {item.logo ? (
-                        <img src={item.logo} alt="Logo" className="w-12 h-12 rounded-xl object-cover border border-white/10" />
+                        <img src={item.logo} alt="Logo" className="w-12 h-12 rounded-xl object-cover border bg-green-500/10 border-green-500/30" />
                       ) : (
-                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-white/60 font-bold border border-white/10">
+                        <div className="w-12 h-12 rounded-xl  flex items-center justify-center text-white/60 font-bold  border bg-green-500/10 border-green-500/30">
                           🏆
                         </div>
                       )}

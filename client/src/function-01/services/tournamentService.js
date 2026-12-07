@@ -3,7 +3,8 @@ import api from "../../common/services/api";
 export const createTournament = (formData) => {
     return api.post("/tournaments", formData, {
         headers: {
-            "Content-Type": "multipart/form-data",
+            // Let the browser add the multipart boundary.
+            "Content-Type": undefined,
         },
     });
 };
@@ -11,6 +12,11 @@ export const createTournament = (formData) => {
 // GET
 export const getAllTournaments=()=>{
     return api.get("/tournaments");
+};
+
+export const getAllTournamentApplications = async () => {
+    const response = await api.get("/player-profiles1");
+    return response.data;
 };
 
 // DELETE

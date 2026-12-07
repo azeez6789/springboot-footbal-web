@@ -1,101 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "../assets/opt3.png";
+import StarryBackground from '../../function-01/component/StarryBackground';
+
 
 // Interactive Particle Constellation Canvas Component
-const StarryBackground = () => {
-  const canvasRef = useRef(null);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    // Dynamic particle density based on screen dimensions
-    const particleCount = Math.floor((width * height) / 10000);
-    const particles = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        radius: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.3,
-      });
-    }
-
-    // Canvas animation loop
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Particle position update
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Screen collision/bounce
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        // Draw individual star point
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
-        ctx.fill();
-
-        // Connect nearby points with glowing lines
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 110;
-
-          if (dist < maxDist) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
-};
 
 export default function EventPage() {
   const navigate = useNavigate();
@@ -142,7 +52,7 @@ export default function EventPage() {
       <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
       {/* ================= HEADER ================= */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-50 backdrop-blur-xl border bg-green-500/10 border-green-500/30">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
 
           <div className="flex items-center gap-3">
@@ -179,22 +89,22 @@ export default function EventPage() {
       {/* ================= EVENT STATS ================= */}
       <section className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
 
-        <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+        <div className="p-6 border bg-green-500/10 border-green-500/30 rounded-2xl text-center backdrop-blur-xl  transition-colors">
           <h2 className="text-3xl md:text-4xl text-blue-400 font-bold">12</h2>
           <p className="text-white/60 text-sm mt-1">Total Events</p>
         </div>
 
-        <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+        <div className="p-6 border bg-green-500/10 border-green-500/30 rounded-2xl text-center backdrop-blur-xl  transition-colors">
           <h2 className="text-3xl md:text-4xl text-green-400 font-bold">5</h2>
           <p className="text-white/60 text-sm mt-1">Live Events</p>
         </div>
 
-        <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+        <div className="p-6 border bg-green-500/10 border-green-500/30 rounded-2xl text-center backdrop-blur-xl  transition-colors">
           <h2 className="text-3xl md:text-4xl text-blue-400 font-bold">8</h2>
           <p className="text-white/60 text-sm mt-1">Upcoming</p>
         </div>
 
-        <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-center backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+        <div className="p-6 bgborder bg-green-500/10 border-green-500/30 rounded-2xl text-center backdrop-blur-xl transition-colors">
           <h2 className="text-3xl md:text-4xl text-green-400 font-bold">20+</h2>
           <p className="text-white/60 text-sm mt-1">Clubs Participating</p>
         </div>
@@ -205,7 +115,7 @@ export default function EventPage() {
       <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-8 relative z-10">
 
         {events.map((e) => (
-          <div key={e.id} className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-xl hover:border-white/20 transition-all flex flex-col justify-between">
+          <div key={e.id} className="border bg-green-500/10 border-green-500/30 rounded-2xl p-6 backdrop-blur-xl  transition-all flex flex-col justify-between">
 
             <div>
               <h2 className="text-xl font-bold">{e.name}</h2>
@@ -234,7 +144,7 @@ export default function EventPage() {
       {selectedEvent && (
         <section className="max-w-5xl mx-auto px-6 py-10 relative z-10">
 
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-2xl shadow-2xl animate-fade-in">
+          <div className="border bg-green-500/10 border-green-500/30 rounded-2xl p-8 backdrop-blur-2xl shadow-2xl animate-fade-in">
 
             <h2 className="text-3xl font-bold mb-4 tracking-tight">{selectedEvent.name}</h2>
 
@@ -249,7 +159,7 @@ export default function EventPage() {
 
             <button
               onClick={() => setSelectedEvent(null)}
-              className="mt-6 px-6 py-2.5 bg-white/10 hover:bg-white/20 transition-all rounded-xl text-sm font-medium"
+              className="mt-6 px-6 py-2.5 border bg-green-500/10 border-green-500/30 transition-all rounded-xl text-sm font-medium"
             >
               Back
             </button>
@@ -266,7 +176,7 @@ export default function EventPage() {
         <div className="grid md:grid-cols-3 gap-6">
 
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+            <div key={i} className="p-6 border bg-green-500/10 border-green-500/30 rounded-2xl backdrop-blur-xl  transition-colors">
               <h3 className="font-bold text-blue-400">Day {i + 1}</h3>
               <p className="text-white/60 text-sm mt-2 leading-relaxed">
                 Matches, performances, and sports activities planned for the day.
@@ -284,7 +194,7 @@ export default function EventPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
           {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="h-40 bg-white/10 hover:bg-white/15 transition-all rounded-xl border border-white/10 backdrop-blur-md cursor-pointer"></div>
+            <div key={i} className="h-40 bg-white/10 hover:bg-white/15border bg-green-500/10 border-green-500/30 transition-all rounded-xl  backdrop-blur-md cursor-pointer"></div>
           ))}
 
         </div>
@@ -297,7 +207,7 @@ export default function EventPage() {
         <div className="space-y-4">
 
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-xl backdrop-blur-xl hover:bg-white/[0.08] transition-colors">
+            <div key={i} className="p-5 border bg-green-500/10 border-green-500/30 rounded-xl backdrop-blur-xl  transition-colors">
               <h3 className="font-bold text-base">Event Update #{i + 1}</h3>
               <p className="text-white/60 text-sm mt-1">
                 Latest updates, schedules, and announcements for SLIIT sports events.
@@ -314,7 +224,7 @@ export default function EventPage() {
 
         <div className="space-y-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="p-5 bg-white/5 border border-white/10 rounded-xl backdrop-blur-xl">
+            <div key={i} className="p-5 border bg-green-500/10 border-green-500/30 rounded-xl backdrop-blur-xl">
               <h3 className="font-bold text-base">Event Question {i + 1}</h3>
               <p className="text-white/60 text-sm mt-2 leading-relaxed">
                 Information about participation, rules, and scheduling.
@@ -326,7 +236,7 @@ export default function EventPage() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="text-center py-10 border-t border-white/10 text-white/50 text-sm bg-white/5 backdrop-blur-xl relative z-10">
+      <footer className="text-center py-10 border-t bg-green-500/10 border-green-500/30 text-white/50 text-sm  backdrop-blur-xl relative z-10">
         © 2026 SLIIT Event System. All rights reserved.
       </footer>
 

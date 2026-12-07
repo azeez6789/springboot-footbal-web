@@ -1,4 +1,4 @@
-import api from "./api";
+import api, { API_BASE_URL } from "./api";
 
 // ========================= USER =========================
 
@@ -55,7 +55,8 @@ export const createPlayerProfileWithImage = async (formData) => {
     formData,
     {
       headers: {
-        "Content-Type": "multipart/form-data",
+        // Do not set this manually. The browser adds the multipart boundary.
+        "Content-Type": undefined,
       },
     }
   );
@@ -74,7 +75,8 @@ export const updatePlayerProfileWithImage = async (id, formData) => {
     formData,
     {
       headers: {
-        "Content-Type": "multipart/form-data",
+        // Do not set this manually. The browser adds the multipart boundary.
+        "Content-Type": undefined,
       },
     }
   );
@@ -86,3 +88,47 @@ export const deletePlayerProfile = async (id) => {
   const response = await api.delete(`/player-profiles/${id}`);
   return response.data;
 };
+
+
+
+// ========================= FIRST AID MANAGEMENT =========================
+
+
+
+
+ // ========================= FIRST AID MANAGEMENT =========================
+
+// POST: Create a first-aid application
+export const createFirstAidApplication = async (formData) => {
+
+  const response = await fetch(`${API_BASE_URL}/first-aid/applications`, {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    const error = new Error(data.message || "First aid application failed");
+    error.response = { data, status: response.status };
+    throw error;
+  }
+
+  return data;
+};
+
+// GET: Fetch all first-aid applications from backend
+export const getAllFirstAidApplications = async () => {
+
+  const response = await api.get("/first-aid/applications");
+
+  return response.data;
+};
+
+
+
+
+
+
+
+

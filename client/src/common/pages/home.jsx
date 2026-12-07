@@ -5,6 +5,9 @@ import { useNavigate } from 'react-router-dom';
 import { createPlayerProfileWithImage, getAllUsers } from '../services/userService';
 import StarryBackground from '../../function-01/component/StarryBackground';
 
+
+
+
 export default function ParkingLandingPage() {
   const [openFaq, setOpenFaq] = useState(null);
   const navigate = useNavigate();
@@ -131,7 +134,7 @@ const COLORS = {
 
       <div className="relative z-10">
       {/* ===== HEADER ===== */}
-      <header className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-50  backdrop-blur-xl bg-green-500/10 border-b border-green-500">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center py-4">
 
@@ -141,8 +144,8 @@ const COLORS = {
             </div>
 
             <nav className="hidden md:flex gap-8 text-white/80 text-sm">
-              <a onClick={() => navigate('/')} className="hover:text-white cursor-pointer">Home</a>
-              <a onClick={() => navigate('/pages/playerRequest')} className="hover:text-white cursor-pointer">Request</a>
+              <a onClick={() => navigate('/pages/admindash')} className="hover:text-white cursor-pointer">Home</a>
+            
               <a onClick={() => setShowProfileForm(true)} className="hover:text-white cursor-pointer font-semibold text-blue-400">Profile</a>
               <a onClick={() => navigate('/pages/tournament')} className="hover:text-white cursor-pointer">Tournaments</a>
               <a onClick={() => navigate('/pages/event')} className="hover:text-white cursor-pointer">Events</a>
@@ -153,7 +156,7 @@ const COLORS = {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowProfileForm(true)}
-                className="px-5 py-2 rounded-xl bg-blue-500/20 border border-blue-500/30 text-blue-300 backdrop-blur hover:bg-blue-500/40 transition"
+                className="px-5 py-2 rounded-xl g-blue-500/20 border border-blue-500/30 text-blue-300 backdrop-blur hover:bg-blue-500/40 transition"
               >
                 Profile
               </button>
@@ -177,13 +180,13 @@ const COLORS = {
 
       {/* ===== HERO ===== */}
       <section className="text-center py-24 px-6 relative z-10">
-        <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-400 to-green-300 text-transparent bg-clip-text">
+        <h1 className="text-5xl mt-40 font-bold bg-gradient-to-r from-blue-400 to-green-300 text-transparent bg-clip-text">
           More Than a Game
         </h1>
         <p className="text-white/70 mt-6 max-w-2xl mx-auto">
           Join the SLIIT Football community and experience teamwork, passion, and victory.
         </p>
-        <button className="mt-8 px-6 py-3 bg-white/10 border border-white/10 rounded-xl backdrop-blur hover:bg-white/20">
+        <button className="px-5 py-2 mt-10 rounded-xl bg-gradient-to-r from-blue-500 to-green-400 text-black font-semibold">
           Get Started
         </button>
       </section>
@@ -196,7 +199,7 @@ const COLORS = {
           ["90%", "Win Rate"],
           ["99%", "Success"],
         ].map(([num, label], i) => (
-          <div key={i} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center">
+          <div key={i} className="backdrop-blur-xl bg-green-500/10 border border-green-500 rounded-2xl p-6 text-center">
             <h3 className="text-3xl text-blue-400 font-bold">{num}</h3>
             <p className="text-white/60 mt-2">{label}</p>
           </div>
@@ -205,7 +208,7 @@ const COLORS = {
 
       {/* ===== HERO IMAGE ===== */}
       <section className="max-w-6xl mx-auto px-6 py-10">
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-8 flex flex-col md:flex-row items-center gap-10">
+        <div className="bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-8 flex flex-col md:flex-row items-center gap-10">
           <img src="/chat1.png" className="w-96 rounded-xl" alt="SLIIT Football" />
           <div>
             <h2 className="text-3xl font-bold mb-4">10+ Years of Excellence</h2>
@@ -224,7 +227,7 @@ const COLORS = {
           ["Customer Support", Users],
           ["Football Updates", Clock],
         ].map(([title, Icon], i) => (
-          <div key={i} className="flex justify-between items-center p-5 bg-white/5 border border-white/10 backdrop-blur-xl rounded-xl hover:bg-white/10 transition">
+          <div key={i} className="flex justify-between items-center p-5 bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-xl  transition">
             <div className="flex items-center gap-4">
               <Icon className="text-blue-400" />
               <span>{title}</span>
@@ -239,7 +242,7 @@ const COLORS = {
         <h2 className="text-3xl font-bold text-center mb-10">What Fans Say</h2>
         <div className="space-y-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-xl p-6">
+            <div key={i} className="  bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-xl p-6">
               <p className="text-white/70">
                 "SLIIT Football is more than a team — it's a family."
               </p>
@@ -250,13 +253,13 @@ const COLORS = {
 
       {/* ===== FIXTURES & RESULTS ===== */}
       <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10">
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+        <div className="  bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <Trophy className="text-yellow-400 w-6 h-6" />
             <h2 className="text-2xl font-bold">Recent Results</h2>
           </div>
           <div className="space-y-4">
-            <div className="bg-white/5 border border-white/5 p-4 rounded-xl flex items-center justify-between">
+            <div className=" bg-green-500/10 border border-green-500 p-4 rounded-xl flex items-center justify-between">
               <div className="text-sm font-semibold">SLIIT Football</div>
               <div className="flex items-center gap-3 bg-white/10 px-3 py-1 rounded-lg">
                 <span className="text-green-400 font-bold">2</span>
@@ -265,7 +268,7 @@ const COLORS = {
               </div>
               <div className="text-sm text-white/70">UOC (University of Colombo)</div>
             </div>
-            <div className="bg-white/5 border border-white/5 p-4 rounded-xl flex items-center justify-between">
+            <div className=" bg-green-500/10 border border-green-500 p-4 rounded-xl flex items-center justify-between">
               <div className="text-sm font-semibold">SLIIT Football</div>
               <div className="flex items-center gap-3 bg-white/10 px-3 py-1 rounded-lg">
                 <span className="text-green-400 font-bold">3</span>
@@ -277,13 +280,13 @@ const COLORS = {
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+        <div className=" bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <Calendar className="text-blue-400 w-6 h-6" />
             <h2 className="text-2xl font-bold">Upcoming Fixtures</h2>
           </div>
           <div className="space-y-4">
-            <div className="bg-white/5 border border-white/5 p-4 rounded-xl flex items-center justify-between">
+            <div className=" bg-green-500/10 border border-green-500 p-4 rounded-xl flex items-center justify-between">
               <div>
                 <div className="font-semibold text-sm">vs UOM (Univ. of Moratuwa)</div>
                 <div className="text-xs text-white/50 mt-1">SLIIT Grounds, Malabe</div>
@@ -293,7 +296,7 @@ const COLORS = {
                 <div className="text-xs text-white/60">04:00 PM</div>
               </div>
             </div>
-            <div className="bg-white/5 border border-white/5 p-4 rounded-xl flex items-center justify-between">
+            <div className=" bg-green-500/10 border border-green-500 p-4 rounded-xl flex items-center justify-between">
               <div>
                 <div className="font-semibold text-sm">vs NSBM Green University</div>
                 <div className="text-xs text-white/50 mt-1">NSBM Grounds, Homagama</div>
@@ -309,7 +312,7 @@ const COLORS = {
 
       {/* ===== STANDINGS & TOP PERFORMERS ===== */}
       <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10">
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
+        <div className=" bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <Trophy className="text-green-400 w-6 h-6" />
             <h2 className="text-2xl font-bold">League Standings</h2>
@@ -317,7 +320,7 @@ const COLORS = {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-white/10 text-white/60 text-xs uppercase">
+                <tr className=" bg-green-500/10 border-b mt-2 border-green-500 text-white/60 text-xs uppercase">
                   <th className="py-2">Pos</th>
                   <th className="py-2">Team</th>
                   <th className="py-2 text-center">P</th>
@@ -337,7 +340,7 @@ const COLORS = {
                 ].map((team) => (
                   <tr
                     key={team.pos}
-                    className={`border-b border-white/5 ${team.highlight ? 'bg-blue-500/10 text-blue-300 font-semibold' : 'text-white/80'}`}
+                    className={`  ${team.highlight ? ' text-blue-300 font-semibold' : 'text-white/80'}`}
                   >
                     <td className="py-3 font-bold">{team.pos}</td>
                     <td className="py-3">{team.name}</td>
@@ -352,14 +355,14 @@ const COLORS = {
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between">
+        <div className=" bg-green-500/10 border border-green-500 backdrop-blur-xl rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <Award className="text-yellow-400 w-6 h-6" />
               <h2 className="text-2xl font-bold">Top Performers</h2>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 border border-white/5 rounded-xl p-4">
+              <div className=" bg-green-500/10 border border-green-500 rounded-xl p-4">
                 <h3 className="text-xs uppercase text-white/50 font-bold mb-3 tracking-wider">Top Scorers</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
@@ -377,7 +380,7 @@ const COLORS = {
                 </div>
               </div>
 
-              <div className="bg-white/5 border border-white/5 rounded-xl p-4">
+              <div className=" bg-green-500/10 border border-green-500 rounded-xl p-4">
                 <h3 className="text-xs uppercase text-white/50 font-bold mb-3 tracking-wider">Top Assists</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
@@ -397,7 +400,7 @@ const COLORS = {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-gradient-to-r from-blue-500/10 to-green-500/10 border border-blue-500/20 rounded-xl flex items-center justify-between text-xs">
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-500/10 to-green-500/10  bg-green-500/10 border border-green-500 rounded-xl flex items-center justify-between text-xs">
             <span className="text-white/60">Selections & trials are coming up next week!</span>
             <button onClick={() => navigate('/pages/event')} className="text-blue-400 hover:text-blue-300 font-semibold">
               View Details &rarr;
@@ -410,7 +413,7 @@ const COLORS = {
       <section className="max-w-4xl mx-auto px-6 py-16">
         <h2 className="text-3xl font-bold text-center mb-10">FAQ</h2>
         {faqs.map((faq, index) => (
-          <div key={index} className="mb-3 bg-white/5 border border-white/10 rounded-xl overflow-hidden backdrop-blur-xl">
+          <div key={index} className="mb-3 bg-green-500/10 border border-green-500 rounded-xl overflow-hidden backdrop-blur-xl">
             <button
               onClick={() => toggleFaq(index)}
               className="w-full flex justify-between items-center p-4 text-left"

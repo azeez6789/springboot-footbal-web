@@ -2,101 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../services/userService";
 import Logo from "../assets/opt3.png";
+import StarryBackground from '../../function-01/component/StarryBackground';
+
 
 // Interactive Particle Constellation Canvas Component
-const StarryBackground = () => {
-  const canvasRef = useRef(null);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    // Dynamic particle density based on screen dimensions
-    const particleCount = Math.floor((width * height) / 10000);
-    const particles = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        radius: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.5 + 0.3,
-      });
-    }
-
-    // Canvas render loop
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Particle position update
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Screen collision/bounce
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-
-        // Draw individual star point
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
-        ctx.fill();
-
-        // Connect nearby points with glowing lines
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 110;
-
-          if (dist < maxDist) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            const lineAlpha = (1 - dist / maxDist) * 0.25;
-            ctx.strokeStyle = `rgba(37, 99, 235, ${lineAlpha})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-    />
-  );
-};
 
 export default function Login() {
   const navigate = useNavigate();
@@ -160,7 +70,7 @@ export default function Login() {
       <div className="absolute w-[400px] h-[400px] bg-green-400/20 blur-[140px] rounded-full bottom-[-120px] right-[-120px] pointer-events-none z-0" />
 
       {/* LOGIN CARD */}
-      <div className="w-full max-w-md p-8 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl z-10 mx-4">
+      <div className="w-full max-w-md p-8 rounded-2xl border bg-green-500/10 border-green-500/30  backdrop-blur-xl shadow-2xl z-10 mx-4">
 
         {/* LOGO */}
         <div className="flex justify-center mb-6">
@@ -188,7 +98,7 @@ export default function Login() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
-              className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-white/30 border border-white/10 focus:outline-none focus:border-blue-400 focus:bg-white/10 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-lg border bg-green-500/10 border-green-500/30 text-white placeholder-white/30  focus:outline-none focus:border-blue-400 focus:bg-white/10 transition-all text-sm"
               required
             />
           </div>
@@ -202,7 +112,7 @@ export default function Login() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter your password"
-              className="w-full px-4 py-3 rounded-lg bg-white/5 text-white placeholder-white/30 border border-white/10 focus:outline-none focus:border-green-400 focus:bg-white/10 transition-all text-sm"
+              className="w-full px-4 py-3 rounded-lg border bg-green-500/10 border-green-500/30 text-white placeholder-white/30  focus:outline-none focus:border-green-400 focus:bg-white/10 transition-all text-sm"
               required
             />
           </div>

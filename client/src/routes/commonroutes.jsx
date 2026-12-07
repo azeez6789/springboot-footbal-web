@@ -7,7 +7,7 @@ import TicketPage from "../common/pages/ticket";
 import PlayerForm from "../common/pages/playerForm";
 
 const commonroutes = [
-    {path: "/home", element: <Homepage /> },
+    {path: "/", element: <Homepage /> },
     {path: "/component/login" ,  element: <Login/>  },
     {path: "/component/register" ,  element: <Register/>  },
     {path: "/component/about" ,  element: <About/>  },
