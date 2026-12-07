@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import { getAllFirstAidApplications } from "../../../common/services/userService";
 import { useNavigate } from "react-router-dom";
-<<<<<<< HEAD
-import Logo from "../../assets/opt3.png";
-import Animnlayout from "../../component/AdminDashboard/AdminLayout";
-import  Animation from "../../component/StarryBackground";
-import { getAllTournaments, deleteTournament } from "../../services/tournamentService";
-=======
 import AdminLayout from "../../component/AdminDashboard/AdminLayout";
 import Logo from "../../../common/assets/opt3.png";
 import {
@@ -20,7 +14,6 @@ import {
 } from "lucide-react";
 
 export default function MedicalDashboard() {
->>>>>>> arafan_feature
 
   const navigate = useNavigate();
 
@@ -63,37 +56,15 @@ export default function MedicalDashboard() {
   );
 
   return (
-<<<<<<< HEAD
-    <Animnlayout>
-      <div className="min-h-screen bg-transparent text-white overflow-y-auto rounded-2xl relative font-sans">
-        
-        {/* ================= BACKGROUND CANVAS & ORBS ================= */}
-        <StarryBackground />
-        <Animation /> 
-=======
     <AdminLayout>
       {/* this is for outline bog card border all inside this */}
         <div className="border border-green-500 backdrop-blur-xl rounded-2xl p-6 md:p-8 text-white w-full relative overflow-hidden">
 
 {/* this are for the background blur circle */}
->>>>>>> arafan_feature
         <div className="fixed w-[600px] h-[600px] bg-blue-500/20 blur-[160px] rounded-full top-[-200px] left-[-200px] pointer-events-none z-0" />
         <div className="fixed w-[600px] h-[600px] bg-green-400/20 blur-[180px] rounded-full bottom-[-200px] right-[-200px] pointer-events-none z-0" />
 
 
-<<<<<<< HEAD
-            <nav className="hidden md:flex  font-bold flex-1 justify-center gap-20 text-white/70 text-l">
-              <button onClick={() => navigate("/")} className="hover:text-white transition-colors">Home</button>
-              <button onClick={() => navigate("/pages/tournament")} className="hover:text-white transition-colors">Tournaments</button>
-              <button onClick={() => navigate("/pages/event")} className="hover:text-white transition-colors">Events</button>
-              <button onClick={() => navigate("/pages/ticket")} className="hover:text-white transition-colors">Ticket</button>
-              <button onClick={() => navigate("/component/about")} className="hover:text-white transition-colors">About</button>
-            </nav>
-
-            
-          </div>
-        </header>
-=======
           {/* HEADER */}
           <header className="sticky top-0 z-50 mb-15    ">
                                     <div className="max-w-7xl mx-auto px-6 flex justify-between items-center py-4">
@@ -117,7 +88,6 @@ export default function MedicalDashboard() {
                                     </div>
                                   </header>   
 
->>>>>>> arafan_feature
 
         {/* TITLE */}
         <div className="flex justify-between items-start mb-6 relative z-10">
